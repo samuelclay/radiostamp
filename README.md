@@ -10,11 +10,15 @@ A felt-covered stick, about the size of a large popsicle stick, that listens to 
 |---|---|
 | Stick circuit board | Schematic, placement and routing done. 6 copper layers, 72.2 x 13 x 0.8 mm. Passes tscircuit's build checks, its shorts check and KiCad's design-rule check. Power traces still need widening before ordering. |
 | Dock circuit board | Schematic done. Placement and routing not started. |
-| Enclosure and felt jig | Concept mock-ups in Blender. Not print-ready. |
-| Dock body | Not started. |
+| Enclosure and felt jig | Revised fabric-covered enclosure modeled in SolidCraft, with prototype print files. Printable felt stencil, forming nest and tucking plug are in [enclosure/felt-jig](enclosure/felt-jig/README.md). Physical fit testing pending. |
+| Dock body | Upright contact-cradle prototype in SolidCraft. Full display enclosure not started. |
 | Firmware | Not started. |
 
 Nothing has been ordered. [docs/plan.md](docs/plan.md) has the decisions, the cost estimate, open questions and next steps.
+
+The latest mechanical design is in [enclosure/solidcraft](enclosure/solidcraft/README.md): the fabric now covers the docking tip too, with a small recessed contact opening on the back. Native assembled and exploded SolidCraft files, STEP and individual prototype STLs are included. The Blender pictures below show the earlier bare-foot concept.
+
+[Felt cutting guide and full-size patterns](guides/radio-stamp-felt-guide.pdf) · [Video walkthrough](guides/felt-walkthrough.mp4) · [Download the printable jig kit](guides/radio-stamp-felt-kit.zip)
 
 ## What is in this repository
 

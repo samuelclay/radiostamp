@@ -66,7 +66,13 @@ A motion sensor (ST LIS2DW12) wakes the main chip only when the stick is moving.
 - **The cradle:** six spring pins (BWCD-L5.0W2.0H2.5) in two rows of three, so each stays on its own 1.6 mm line across the stick.
 - **Screen sketches:** [artifacts/dock-display](../artifacts/dock-display/index.html) has ten ways to draw a day (skyline, waveform, strata, piano roll, dot matrix, name river, today against usual, day dial, timetable, route line) and an earlier "stamp sheet" direction. None is chosen.
 
-## Enclosure and felt jig (proposed, not yet agreed)
+## Revised enclosure — SolidCraft prototype
+
+The latest decision supersedes the bare-foot concept below: cover essentially the whole stick in fabric, including the tip, allowing a discreet contact opening on the back. The stick should stand upright beside the display. Keep the 10 × 30 × 3 mm placeholder cell for now.
+
+[enclosure/solidcraft/README.md](../enclosure/solidcraft/README.md) documents the editable CAD, assembled/exploded files and prototype print exports. The new envelope is 118.3 × 20.9 × 8.35 mm. It uses removable felt-covered skins, a chassis with board ledges, hidden magnets, and a 5.7 × 10.8 mm recessed window. The open-front cradle seats the covered tip on a ledge; the stick then leans back onto the pins, avoiding a long sliding contact across the fabric. This is a mechanical proposal that still needs physical validation, especially felt grip, magnets, actual spring-pin geometry/travel, plugs and wire routing. The full display dock is pending. [Printable felt tooling](../enclosure/felt-jig/README.md) now includes a stencil, forming nest, tucking plug and full-size cutting patterns.
+
+## Earlier enclosure and felt jig concept (superseded)
 
 Mock-ups: [renders/enclosure-hero.png](../renders/enclosure-hero.png), [-exploded](../renders/enclosure-exploded.png), [-foot](../renders/enclosure-foot.png), [-jig](../renders/enclosure-jig.png). Every dimension is in the table `P` at the top of [enclosure/enclosure_mock.py](../enclosure/enclosure_mock.py). Outside size about 116 x 21 x 8.4 mm.
 
@@ -110,7 +116,7 @@ Waiting on a decision or a measurement:
 
 1. **The cell.** Exact dimensions and the polarity of its plug. The mock-ups use a 10 x 30 x 3 mm stand-in.
 2. **The e-paper ribbon.** Which face carries the contacts, which sets the connector's orientation on the dock board.
-3. **The enclosure concept above.** Proposed, not yet agreed.
+3. **Mechanical fit.** The revised fully fabric-covered direction is agreed; prototype fit, retention and docking hardware still need testing.
 4. **Which dock screen design to build.**
 
 ## Next steps
@@ -137,7 +143,8 @@ Waiting on a decision or a measurement:
 
 ### Enclosure
 - Print the felt-tuck test piece.
-- Then the chassis, skins and jig as real CAD with print tolerances and snap bumps.
+- Fit-test the SolidCraft chassis, skins and docking interface; refine retention and hardware from the printed samples.
+- Trial the printed fabric tooling on scrap felt and adjust the cut allowance from the result.
 
 ### Firmware
 - Not started: scanning schedule, motion wake, log format, transfer to the dock, screen drawing.
