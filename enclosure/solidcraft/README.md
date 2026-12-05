@@ -15,9 +15,9 @@ Open `radiostamp-exploded.sc` to inspect the layers, or `radiostamp-assembled.sc
 - Four separate `radiostamp-*.stl` files: prototype printed parts, each placed on its print face at Z = 0. Felt, electronics and magnets are not included in these print files.
 - `build_model.py` and the JSON batches: source and replay commands. `board-reference.glb` preserves the board meshes with the required coordinate/unit transform. The saved designs embed the imported geometry.
 
-The fabric envelope is **118.3 × 20.9 × 8.35 mm**, excluding the cradle. The board is 72.2 × 13 × 0.8 mm; the cell is still a **30 × 10 × 3 mm placeholder**. Skin walls and floors are 1 mm, the felt tuck gap is 0.7 mm, board side clearance is 0.25 mm, and nominal cradle side clearance is 0.5 mm. Four proposed 3 × 1.5 mm magnets sit in 3.3 mm pockets: two inside the stick and two in the cradle. These are provisional hardware sizes.
+The fabric envelope is **118.3 × 20.9 × 8.35 mm**, excluding the cradle. The board is 72.2 × 12.5 × 0.8 mm; the cell is still a **30 × 10 × 3 mm placeholder**. Skin walls and floors are 1 mm, the felt tuck gap is 0.7 mm, board side clearance is 0.25 mm, and nominal cradle side clearance is 0.5 mm. Four proposed 3 × 1.5 mm magnets sit in 3.3 mm pockets: two inside the stick and two in the cradle. These are provisional hardware sizes.
 
-The board's component meshes are the existing routed design, not newly modeled electronic parts. SolidCraft does not import the GLB's copper/silkscreen textures; the board is colored green and six gold contact solids reproduce the docking stripes. The electrical board source was not changed.
+The board's component meshes are the existing routed design, not newly modeled electronic parts. SolidCraft does not import the GLB's copper/silkscreen textures; the board is colored green and six gold contact solids reproduce the docking stripes. This assembly embeds the [audited tscircuit board](../../docs/board-audit.md). Eight chassis ledges extend 0.4 mm under the centered PCB. Side guides leave 0.25 mm on either side. The skin dimensions match the printable felt tooling.
 
 ## Checks performed
 

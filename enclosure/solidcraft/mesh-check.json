@@ -1,10 +1,10 @@
 [
   {
     "file": "radiostamp-chassis.stl",
-    "triangles": 11756,
+    "triangles": 11722,
     "boundary_edges": 0,
     "nonmanifold_edges": 0,
-    "volume_mm3": 1477.806,
+    "volume_mm3": 1482.007,
     "min_z": 0.0
   },
   {

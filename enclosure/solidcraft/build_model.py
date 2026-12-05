@@ -5,8 +5,8 @@ The routed GLB is preserved as a visual mesh reference, not converted to fake so
 import json, math, struct
 from pathlib import Path
 OUT=Path(__file__).resolve().parent
-P=dict(board_l='72.2',board_w='13',board_t='0.8',board_z='1.3',
-       cavity_hw='board_w/2 + 0.25',frame_wall='1',tuck_gap='0.7',skin_t='1',felt_t='1',
+P=dict(board_l='72.2',board_w='12.5',board_t='0.8',board_z='1.3',
+       cavity_hw='6.75',frame_wall='1',tuck_gap='0.7',skin_t='1',felt_t='1',
        frame_hw='cavity_hw + frame_wall',skin_hw='frame_hw + tuck_gap + skin_t',
        felt_hw='skin_hw + felt_t',end_centre='101.4',skin_start='-5.45',
        frame_start='skin_start + skin_t + tuck_gap',inside_h='4.35',
@@ -47,9 +47,14 @@ c+=dsolid('Frame cavity tool','cavity_hw','-0.3','skin_t-0.05','inside_h+0.1')
 c+=[cmd('solid.combine',name='Open board and cell cavity',target='Chassis',tools=['Frame cavity tool'],operation='cut')]
 c+=[cmd('solid.box',name='Charger roof and tip reinforcement',length='13.3',width='2*cavity_hw',height='skin_t+inside_h-0.05-3.6',corner=[-0.3,'-cavity_hw',3.6],operation='join',targets=['Chassis']),
 cmd('solid.box',name='Board to battery divider',length=1,width='2*cavity_hw',height=0.75,corner=['board_l+0.4','-cavity_hw','skin_t+0.05'],operation='join',targets=['Chassis'])]
+# Preserve the printed skins and the cell cavity. Local guides locate the PCB
+# with 0.25 mm side play; the ledges reach 0.4 mm under the centered board.
+ledge='cavity_hw-board_w/2+0.4'
+guide='cavity_hw-board_w/2-0.25'
 for x in [14,27,49,65]:
  for sign in [-1,1]:
-  c.append(cmd('solid.box',name=f'PCB support {x} {sign}',length=2,width=.65,height='board_z-skin_t-0.05',corner=[x,'-cavity_hw' if sign<0 else 'cavity_hw-0.65','skin_t+0.05'],operation='join',targets=['Chassis']))
+  c.append(cmd('solid.box',name=f'PCB support {x} {sign}',length=2,width=ledge,height='board_z-skin_t-0.05',corner=[x,'-cavity_hw' if sign<0 else 'board_w/2-0.4','skin_t+0.05'],operation='join',targets=['Chassis']))
+  c.append(cmd('solid.box',name=f'PCB side guide {x} {sign}',length=2,width=guide,height='board_t',corner=[x,'-cavity_hw' if sign<0 else 'board_w/2+0.25','board_z'],operation='join',targets=['Chassis']))
 for i,y in enumerate([-4.5,4.5],1):
  c.append(cmd('solid.cylinder',name=f'Tip magnet pocket {i}',diameter='magnet_d+2*magnet_clearance',height='magnet_t+0.15',base=['frame_start',y,'plastic_h/2'],axis=[1,0,0],operation='cut',targets=['Chassis']))
  c.append(cmd('solid.cylinder',name=f'Tip magnet {i}',body_name=f'Magnet {i}',diameter='magnet_d',height='magnet_t',base=['frame_start+0.05',y,'plastic_h/2'],axis=[1,0,0],operation='new'))

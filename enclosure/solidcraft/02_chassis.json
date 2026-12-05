@@ -118,12 +118,30 @@
       "params": {
         "name": "PCB support 14 -1",
         "length": 2,
-        "width": 0.65,
+        "width": "cavity_hw-board_w/2+0.4",
         "height": "board_z-skin_t-0.05",
         "corner": [
           14,
           "-cavity_hw",
           "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB side guide 14 -1",
+        "length": 2,
+        "width": "cavity_hw-board_w/2-0.25",
+        "height": "board_t",
+        "corner": [
+          14,
+          "-cavity_hw",
+          "board_z"
         ],
         "operation": "join",
         "targets": [
@@ -136,12 +154,30 @@
       "params": {
         "name": "PCB support 14 1",
         "length": 2,
-        "width": 0.65,
+        "width": "cavity_hw-board_w/2+0.4",
         "height": "board_z-skin_t-0.05",
         "corner": [
           14,
-          "cavity_hw-0.65",
+          "board_w/2-0.4",
           "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB side guide 14 1",
+        "length": 2,
+        "width": "cavity_hw-board_w/2-0.25",
+        "height": "board_t",
+        "corner": [
+          14,
+          "board_w/2+0.25",
+          "board_z"
         ],
         "operation": "join",
         "targets": [
@@ -154,12 +190,30 @@
       "params": {
         "name": "PCB support 27 -1",
         "length": 2,
-        "width": 0.65,
+        "width": "cavity_hw-board_w/2+0.4",
         "height": "board_z-skin_t-0.05",
         "corner": [
           27,
           "-cavity_hw",
           "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB side guide 27 -1",
+        "length": 2,
+        "width": "cavity_hw-board_w/2-0.25",
+        "height": "board_t",
+        "corner": [
+          27,
+          "-cavity_hw",
+          "board_z"
         ],
         "operation": "join",
         "targets": [
@@ -172,12 +226,30 @@
       "params": {
         "name": "PCB support 27 1",
         "length": 2,
-        "width": 0.65,
+        "width": "cavity_hw-board_w/2+0.4",
         "height": "board_z-skin_t-0.05",
         "corner": [
           27,
-          "cavity_hw-0.65",
+          "board_w/2-0.4",
           "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB side guide 27 1",
+        "length": 2,
+        "width": "cavity_hw-board_w/2-0.25",
+        "height": "board_t",
+        "corner": [
+          27,
+          "board_w/2+0.25",
+          "board_z"
         ],
         "operation": "join",
         "targets": [
@@ -190,12 +262,30 @@
       "params": {
         "name": "PCB support 49 -1",
         "length": 2,
-        "width": 0.65,
+        "width": "cavity_hw-board_w/2+0.4",
         "height": "board_z-skin_t-0.05",
         "corner": [
           49,
           "-cavity_hw",
           "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB side guide 49 -1",
+        "length": 2,
+        "width": "cavity_hw-board_w/2-0.25",
+        "height": "board_t",
+        "corner": [
+          49,
+          "-cavity_hw",
+          "board_z"
         ],
         "operation": "join",
         "targets": [
@@ -208,12 +298,30 @@
       "params": {
         "name": "PCB support 49 1",
         "length": 2,
-        "width": 0.65,
+        "width": "cavity_hw-board_w/2+0.4",
         "height": "board_z-skin_t-0.05",
         "corner": [
           49,
-          "cavity_hw-0.65",
+          "board_w/2-0.4",
           "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB side guide 49 1",
+        "length": 2,
+        "width": "cavity_hw-board_w/2-0.25",
+        "height": "board_t",
+        "corner": [
+          49,
+          "board_w/2+0.25",
+          "board_z"
         ],
         "operation": "join",
         "targets": [
@@ -226,7 +334,7 @@
       "params": {
         "name": "PCB support 65 -1",
         "length": 2,
-        "width": 0.65,
+        "width": "cavity_hw-board_w/2+0.4",
         "height": "board_z-skin_t-0.05",
         "corner": [
           65,
@@ -242,14 +350,50 @@
     {
       "command": "solid.box",
       "params": {
+        "name": "PCB side guide 65 -1",
+        "length": 2,
+        "width": "cavity_hw-board_w/2-0.25",
+        "height": "board_t",
+        "corner": [
+          65,
+          "-cavity_hw",
+          "board_z"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "name": "PCB support 65 1",
         "length": 2,
-        "width": 0.65,
+        "width": "cavity_hw-board_w/2+0.4",
         "height": "board_z-skin_t-0.05",
         "corner": [
           65,
-          "cavity_hw-0.65",
+          "board_w/2-0.4",
           "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB side guide 65 1",
+        "length": 2,
+        "width": "cavity_hw-board_w/2-0.25",
+        "height": "board_t",
+        "corner": [
+          65,
+          "board_w/2+0.25",
+          "board_z"
         ],
         "operation": "join",
         "targets": [
