@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Day dial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 940px; height: 560px; box-sizing: border-box; background: #EFEDE8; display: flex; align-items: center; justify-content: center">
+<div style="width: 916px; height: 540px; box-sizing: border-box; padding: 14px; border-radius: 4px; background-color: #B48A5C; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 7px); display: flex">
+<div style="background: #F4F1EA; padding: 16px">
+<div style="position: relative; width: 800px; height: 480px; background: #E9E7E0; color: #1D1D20; overflow: hidden; font-family: 'IBM Plex Mono', Menlo, monospace">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 14px; display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 22px; line-height: 1">Mon 30 Nov</h1>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.06em">24 HOURS, MIDNIGHT AT THE TOP</span>
+</div>
+
+<div style="position: absolute; left: 151px; top: 194px; width: 128px; height: 128px; box-sizing: border-box; border-radius: 50%; border: 2px dotted #1D1D20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<div style="font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 38px; line-height: 0.9">41</div>
+<div style="font-size: 11px; font-weight: 500; letter-spacing: 0.08em">RADIOS</div>
+</div>
+<sc-for list="{{spokes}}" as="s" hint-placeholder-count="60">
+<div style="position: absolute; left: 215px; top: 258px; width: 3.2px; height: {{s.h}}px; background: {{s.bg}}; transform-origin: 0 0; transform: rotate({{s.a}}deg) translate(-1.6px, {{s.o}}px)"></div>
+</sc-for>
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="8">
+<div style="position: absolute; left: {{h.x}}px; top: {{h.y}}px; transform: translate(-50%, -50%); font-size: 11px; font-weight: 500">{{h.t}}</div>
+</sc-for>
+<sc-for list="{{marks}}" as="m" hint-placeholder-count="8">
+<div style="position: absolute; left: {{m.x}}px; top: {{m.y}}px; width: 16px; height: 16px; border-radius: 50%; background: #1D1D20; color: #E9E7E0; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{m.n}}</div>
+</sc-for>
+<div style="position: absolute; left: 252px; top: 150px; font-size: 11px; font-weight: 500">docked</div>
+
+<div style="position: absolute; left: 430px; top: 56px; width: 350px; display: flex; flex-direction: column; gap: 9px">
+<sc-for list="{{marks}}" as="m" hint-placeholder-count="8">
+<div style="display: flex; gap: 8px; align-items: flex-start">
+<div style="flex: none; width: 16px; height: 16px; border-radius: 50%; background: #1D1D20; color: #E9E7E0; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{m.n}}</div>
+<div style="flex: none; width: 38px; font-size: 11px; font-weight: 500; line-height: 16px">{{m.time}}</div>
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 5px; white-space: nowrap"><span style="background: {{m.bg}}; color: {{m.fg}}; font-size: 11px; font-weight: 600; padding: 0 4px; line-height: 15px">{{m.tag}}</span><span style="font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 14px; line-height: 16px">{{m.name}}</span></div>
+<div style="font-size: 11px; font-weight: 500; line-height: 13px">{{m.note}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 430px; right: 20px; bottom: 9px; display: flex; gap: 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #A6342C"></span>NEW</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #2A4B8D"></span>AGAIN</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #D8B62C"></span>MOST HEARD</span>
+</div>
+
+</div>
+</div>
+<div style="width: 56px; display: flex; align-items: center; justify-content: center">
+<div style="width: 44px; height: 472px; box-sizing: border-box; border-radius: 22px; background: #8A6540; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center">
+<div style="width: 34px; height: 454px; border-radius: 17px; background-color: #5E6B7A; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px)"></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":940,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+var T = [5,5,4,7,16,21,14,10,11,12,11,10,11,12,12,11,10,11,12,11,10,12,15,17,14,11,12,11,10,11,12,12,11,10,11,12,13,12,11,10,11,10,9,18,24,20,9,8,8,7,8,6,5,5,6,5,5,4,5,0];
+var CX = 215, CY = 258, R0 = 68, U = 4.2, K = '#1D1D20';
+var tags = { NEW: ['#A6342C', '#E9E7E0'], AGAIN: ['#2A4B8D', '#E9E7E0'], TOP: ['#D8B62C', K] };
+var ang = function (i) { return (420 + i * 15 + 7.5) / 1440 * 360; };
+var spokes = T.map(function (t, i) {
+var h = Math.round(t * U * 10) / 10;
+return { h: h, a: Math.round(ang(i) * 100) / 100, o: -(R0 + h), bg: K };
+});
+var hours = [0, 3, 6, 9, 12, 15, 18, 21].map(function (h) {
+var a = h / 24 * 2 * Math.PI;
+return { t: (h < 10 ? '0' : '') + h, x: Math.round(CX + 196 * Math.sin(a)), y: Math.round(CY - 196 * Math.cos(a)) };
+});
+var raw = [
+[5, '08:21', 'NEW', 'JBL Flip 6', '9 min'],
+[8, '09:02', 'NEW', 'DIRECT-4C-HP ENVY', 'stayed 7 h'],
+[14, '10:30', 'TOP', 'Meridian-Staff', '8 h, most heard today'],
+[21, '12:24', 'NEW', 'CornerCafe-Guest', '48 min'],
+[26, '13:40', 'AGAIN', 'LE-Bose QC45', '3 days running'],
+[43, '17:48', 'AGAIN', 'S1a87…858C', 'last seen 3 Oct'],
+[44, '18:02', 'TOP', '24 at once', 'busiest of the day'],
+[46, '18:44', 'NEW', 'Nolan+Priya 5G', '1 h 12 min']
+];
+var marks = raw.map(function (r, k) {
+var i = r[0], a = ang(i) / 180 * Math.PI, rad = R0 + T[i] * U + 13;
+spokes[i].bg = tags[r[2]][0];
+return { n: k + 1, x: Math.round(CX + rad * Math.sin(a) - 8), y: Math.round(CY - rad * Math.cos(a) - 8), time: r[1], tag: r[2], bg: tags[r[2]][0], fg: tags[r[2]][1], name: r[3], note: r[4] };
+});
+return { spokes: spokes, hours: hours, marks: marks };
+}
+}
+</script>
+</body>
+</html>

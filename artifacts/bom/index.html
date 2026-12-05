@@ -1,0 +1,244 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Radio Stamp BOM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a parts sheet. One column; the recommendation first, then ranked radios,
+   the power budget drawn to scale, and three priced tables that each end in a total. */
+:root {
+  --paper: #ECEFEB;
+  --surface: #F7F9F5;
+  --ink: #15212C;
+  --ink-2: #52606D;
+  --rule: #C6CDC7;
+  --blue: #2347A8;
+  --red: #B9352C;
+  --tint: #DDE5F6;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161C; --surface: #18212A; --ink: #E5EAE6; --ink-2: #97A4B0; --rule: #2C3944;
+    --blue: #93B2FF; --red: #F0877E; --tint: #1C2B49;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161C; --surface: #18212A; --ink: #E5EAE6; --ink-2: #97A4B0; --rule: #2C3944;
+  --blue: #93B2FF; --red: #F0877E; --tint: #1C2B49;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.airmail { height: 9px; background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--paper) 14px 24px, var(--blue) 24px 38px, var(--paper) 38px 48px); }
+.wrap { max-width: 1060px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 72px; display: flex; flex-direction: column; gap: 52px; }
+section, header { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.12; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; max-width: 20ch; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--blue); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); }
+.lead { font-size: 1.12rem; line-height: 1.5; }
+.quiet { color: var(--ink-2); font-size: 0.9rem; }
+.mono { font-family: var(--mono); font-size: 0.9em; }
+
+.sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); border-top: 2px solid var(--ink); }
+.sums > div { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sums .n { font-family: var(--display); font-size: 1.9rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.sums .l { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.sums p { font-size: 0.9rem; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+tr:last-child > * { border-bottom: 0; }
+thead th { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); vertical-align: bottom; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody td:first-child { font-weight: 600; }
+tr.total > * { background: var(--tint); font-weight: 600; }
+.radios { min-width: 860px; }
+.parts { min-width: 620px; }
+.v { display: inline-block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; white-space: nowrap; border: 1.5px solid var(--ink); }
+.v.yes { background: var(--ink); color: var(--paper); }
+.v.no { border-color: var(--rule); color: var(--ink-2); }
+.est { color: var(--ink-2); font-weight: 400; }
+
+.bars { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.bar .cap { display: flex; justify-content: space-between; gap: 12px; font-size: 0.92rem; }
+.bar .cap b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.track { height: 14px; background: var(--surface); border: 1px solid var(--rule); }
+.fill { height: 100%; background: var(--ink); }
+.fill.alt { background: var(--blue); }
+
+.points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px 36px; }
+.points > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.points p { font-size: 0.95rem; }
+ol.steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; max-width: 68ch; }
+.sources { columns: 2 320px; column-gap: 36px; padding: 0; margin: 0; list-style: none; font-size: 0.86rem; }
+.sources li { break-inside: avoid; padding-block: 3px; overflow-wrap: anywhere; }
+</style>
+
+<div class="airmail" role="presentation"></div>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Radios and bill of materials &middot; 30 November 2026</div>
+  <h1>What to put in the stick, and what it costs</h1>
+  <p class="lead">One $5 chip covers the three radios worth having. An ESP32-C6 hears Wi-Fi, Bluetooth LE and Thread or Zigbee on a single antenna. Add a $2 accelerometer so it only listens hard when you move, and a 50-cent FM chip for the one radio that broadcasts its own name. Your wake-for-a-few-seconds plan works: with motion gating, a 150 mAh cell lasts about a week.</p>
+  <div class="sums">
+    <div><span class="l">Stick, prototype</span><span class="n">$30&ndash;37</span><p>Dev boards and breakouts, quantity one.</p></div>
+    <div><span class="l">Stick, custom board</span><span class="n">$14&ndash;17</span><p>Parts only, at about 100 units.</p></div>
+    <div><span class="l">Dock</span><span class="n">$105&ndash;135</span><p>A finished e-paper unit plus a frame.</p></div>
+    <div><span class="l">Per day, estimated</span><span class="n">21 mAh</span><p>Motion-gated, on the cheap chip.</p></div>
+  </div>
+  <p class="quiet">Prices are single-unit hobby prices seen today unless marked <span class="est">est.</span>, which means from memory and not checked. Power figures are datasheet arithmetic, to be replaced by a measurement.</p>
+</header>
+
+<section>
+  <h2>Radios, ranked by interest per dollar</h2>
+  <p>The first three come free with the main chip. Everything below FM costs more than it returns.</p>
+  <div class="scroll">
+    <table class="radios">
+      <thead><tr><th>Radio</th><th>What it adds to the album</th><th>Part</th><th class="num">Added cost</th><th>Each listen</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi beacons, 2.4 GHz</td><td>Network names. The most human text on the air, and each one marks a place.</td><td>In the ESP32-C6</td><td class="num">$0</td><td>About 2 s at about 80 mA <span class="est">est.</span></td><td><span class="v yes">Build first</span></td></tr>
+        <tr><td>Bluetooth LE adverts</td><td>Names of things. Nameless devices still give a species: AirPods announce their model, Android accessories carry a Fast Pair model ID, and everything carries a maker ID.</td><td>In the ESP32-C6</td><td class="num">$0</td><td>2 s at about 75 mA <span class="est">est.</span>, or 3.4 mA on a Nordic chip</td><td><span class="v yes">Build first</span></td></tr>
+        <tr><td>Drone Remote ID</td><td>The serial number of a drone overhead. Rare, so it is a prize.</td><td>Rides on the two above</td><td class="num">$0</td><td>Free with those scans</td><td><span class="v yes">Build first</span></td></tr>
+        <tr><td>FM radio (RDS)</td><td>Station names in eight characters, plus RadioText: the song that was playing where you stood.</td><td>RDA5807M</td><td class="num">$0.50 <span class="est">est.</span></td><td>About 5 s per station under 20 mA</td><td><span class="v">Try it</span></td></tr>
+        <tr><td>Thread and Zigbee</td><td>A count of smart-home networks nearby. Few names.</td><td>In the ESP32-C6</td><td class="num">$0</td><td>Short, same radio</td><td><span class="v">Log a count</span></td></tr>
+        <tr><td>Wi-Fi, 5 GHz</td><td>The same networks a second time.</td><td>ESP32-C5 in place of the C6</td><td class="num">+$2</td><td>Roughly doubles the scan</td><td><span class="v no">Skip</span></td></tr>
+        <tr><td>LoRa (Meshtastic)</td><td>Node names that mesh hobbyists pick.</td><td>SX1262 module</td><td class="num">$6&ndash;9</td><td>7.6 mA, but packets are rare and a short window misses them</td><td><span class="v no">Skip in the stick</span></td></tr>
+        <tr><td>Satellite positioning</td><td>Satellites overhead by number, plus true time and location.</td><td>GNSS module</td><td class="num">$4 <span class="est">est.</span></td><td>30 s or more at about 25 mA, poor in a pocket</td><td><span class="v no">Skip</span></td></tr>
+        <tr><td>Sub-GHz, 315 and 433 MHz</td><td>Tire sensors, weather stations and key fobs. IDs, no names.</td><td>CC1101</td><td class="num">$2 <span class="est">est.</span></td><td>Cheap, but decoding dozens of protocols is the real cost</td><td><span class="v no">Skip</span></td></tr>
+        <tr><td>Aircraft (ADS-B)</td><td>Callsigns of planes overhead. The closest thing to Teddy's birds.</td><td>Software radio</td><td class="num">$30 <span class="est">est.</span></td><td>Hundreds of mA, continuous</td><td><span class="v">Dock only</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="quiet">FM is the open question. The chip is nearly free, but FM wants a wire antenna close to 75 cm. A wire sewn along the fabric sleeve or a lanyard loop should pull in strong local stations. Test that before committing board space.</p>
+</section>
+
+<section>
+  <h2>The power budget</h2>
+  <p>Assumed day: 16 hours out of the dock, 3 of them moving. Moving, the stick wakes every minute for a 2-second Bluetooth listen and a Wi-Fi scan. Still, it wakes every 10 minutes and scans Wi-Fi on every third wake. FM gets six 15-second sessions.</p>
+  <div class="bars">
+    <div class="bar"><div class="cap"><span>ESP32-C6, waking every minute all day, no motion sensor</span><b>85 mAh / day</b></div><div class="track"><div class="fill" style="width: 100%"></div></div></div>
+    <div class="bar"><div class="cap"><span>ESP32-C6, motion-gated</span><b>21 mAh / day</b></div><div class="track"><div class="fill alt" style="width: 24.7%"></div></div></div>
+    <div class="bar"><div class="cap"><span>nRF54L15 with nRF7002, motion-gated</span><b>9 mAh / day</b></div><div class="track"><div class="fill" style="width: 10.6%"></div></div></div>
+  </div>
+  <div class="points">
+    <div><h3>The accelerometer is the best $2 in the design</h3><p>A Bosch BMA400 draws 800 nA while it waits for movement and wakes the main chip when you start walking. It also tells still from walking from running on its own. That cuts the daily budget by four and replaces the phone as the motion signal.</p></div>
+    <div><h3>Wi-Fi is the bill on either chip</h3><p>Nordic's low-power pair listens to Bluetooth at 3.4 mA against roughly 75 mA on the ESP32, but its Wi-Fi companion still scans at 55 mA. The Nordic route saves a little over half, costs about $7 more in parts, and needs much harder firmware.</p></div>
+    <div><h3>It docks every night anyway</h3><p>On a 150 mAh cell the gated ESP32-C6 runs about 7 days and the Nordic pair about 16. Either one forgives a few forgotten nights, so start with the cheap chip.</p></div>
+    <div><h3>The phone is optional</h3><p>A phone app could stamp a location onto each sighting and set the clock. It also means writing an app and fighting background Bluetooth limits on iOS. The dock can set the clock nightly, and Wi-Fi names already tell places apart.</p></div>
+  </div>
+  <p class="quiet">The ESP32-C6 receive currents are from memory of its datasheet, which I could not retrieve today. The Nordic figures are from Nordic's pages. Measure before trusting any of it: a Nordic Power Profiler Kit II costs about $100 <span class="est">est.</span></p>
+</section>
+
+<section>
+  <h2>Stick, prototype</h2>
+  <p>Everything here plugs together with a soldering iron. This is the version to carry for a week before designing a board.</p>
+  <div class="scroll">
+    <table class="parts">
+      <thead><tr><th>Part</th><th>Job</th><th class="num">Price</th></tr></thead>
+      <tbody>
+        <tr><td>Seeed XIAO ESP32-C6</td><td>Wi-Fi 6 at 2.4 GHz, Bluetooth LE 5, Thread and Zigbee. Battery charger on board. 7 &micro;A deep sleep at the chip.</td><td class="num">$5 <span class="est">est.</span></td></tr>
+        <tr><td>BMA400 breakout (SparkFun Qwiic)</td><td>Wake on motion, activity class, step count.</td><td class="num">$10.50</td></tr>
+        <tr><td>RDA5807M FM breakout</td><td>Station names and RadioText over I2C.</td><td class="num">$2&ndash;9</td></tr>
+        <tr><td>LiPo cell, 150 mAh, protected</td><td>About a week between charges when gated.</td><td class="num">$5 <span class="est">est.</span></td></tr>
+        <tr><td>Magnetic pogo connector, 4-pin pair</td><td>Charging, plus a serial line to the dock.</td><td class="num">$3 <span class="est">est.</span></td></tr>
+        <tr><td>Wool felt or knit sleeve, heat-shrink</td><td>The fabric cover. Also hides the FM antenna wire.</td><td class="num">$3 <span class="est">est.</span></td></tr>
+        <tr class="total"><td>Total</td><td></td><td class="num">$30&ndash;37</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="quiet">The XIAO is 21 by 17.8 mm, so the prototype is a jumbo craft stick (150 by 18 mm), not a popsicle stick (114 by 10 mm).</p>
+</section>
+
+<section>
+  <h2>Stick, custom board</h2>
+  <p>Parts at roughly 100 units, before assembly. Nearly all of these are estimates.</p>
+  <div class="scroll">
+    <table class="parts">
+      <thead><tr><th>Part</th><th>Job</th><th class="num">Price</th></tr></thead>
+      <tbody>
+        <tr><td>ESP32-C6-MINI-1 module</td><td>All three radios, antenna and FCC module approval included.</td><td class="num">$2.50&ndash;3 <span class="est">est.</span></td></tr>
+        <tr><td>BMA400</td><td>Motion wake at 800 nA.</td><td class="num">$1.80&ndash;3.06</td></tr>
+        <tr><td>RDA5807M</td><td>FM with RDS.</td><td class="num">$0.50 <span class="est">est.</span></td></tr>
+        <tr><td>32.768 kHz crystal</td><td>Keeps time while asleep, so sightings get the right minute.</td><td class="num">$0.30 <span class="est">est.</span></td></tr>
+        <tr><td>Low-quiescent regulator</td><td>Keeps sleep current in microamps.</td><td class="num">$0.80 <span class="est">est.</span></td></tr>
+        <tr><td>Charger IC and protection</td><td>Charges from the dock's pins.</td><td class="num">$0.70 <span class="est">est.</span></td></tr>
+        <tr><td>LiPo cell, 100&ndash;150 mAh</td><td></td><td class="num">$3 <span class="est">est.</span></td></tr>
+        <tr><td>Pogo pads and magnets</td><td>Dock contact through the fabric end cap.</td><td class="num">$1.50 <span class="est">est.</span></td></tr>
+        <tr><td>Four-layer PCB and passives</td><td></td><td class="num">$3 <span class="est">est.</span></td></tr>
+        <tr class="total"><td>Total</td><td></td><td class="num">$14&ndash;17</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="points">
+    <div><h3>The module sets the width</h3><p>The MINI-1 module is about 13 by 17 mm <span class="est">est.</span>, wider than a true popsicle stick. Either accept a 15 mm stick or use the bare 5 mm chip with your own antenna, which means your own radio certification.</p></div>
+    <div><h3>The low-power variant</h3><p>Swap the module for an nRF54L15 module (about $5 <span class="est">est.</span>) and an nRF7002 Wi-Fi companion ($2.59 at DigiKey). Add roughly $7 and a second radio layout. Worth it only if a two-week battery matters.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Dock</h2>
+  <p>Buy a finished e-paper unit first. The sketch assumes the six-color one, because flat inks make better stamps than grey.</p>
+  <div class="scroll">
+    <table class="parts">
+      <thead><tr><th>Part</th><th>Job</th><th class="num">Price</th></tr></thead>
+      <tbody>
+        <tr><td>Seeed reTerminal E1002</td><td>7.3-inch Spectra 6 e-paper, 800 by 480, six inks. ESP32-S3 inside, so it can talk Bluetooth to the stick.</td><td class="num">$109</td></tr>
+        <tr><td>or Seeed reTerminal E1001</td><td>7.5-inch black and white, same size and chip.</td><td class="num">$79</td></tr>
+        <tr><td>or Waveshare 7.3-inch Spectra 6 panel</td><td>Bare panel with driver board. Add your own ESP32-S3.</td><td class="num">$81</td></tr>
+        <tr><td>Shadow-box frame and mat</td><td>Room behind the mat for the electronics and the stick slot.</td><td class="num">$20 <span class="est">est.</span></td></tr>
+        <tr><td>Pogo receptacle and USB-C power</td><td>Charges the stick and reads its log.</td><td class="num">$5 <span class="est">est.</span></td></tr>
+        <tr class="total"><td>Total</td><td>With the E1001 or the E1002</td><td class="num">$105&ndash;135</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="quiet">A six-color panel takes 12 to 25 seconds to redraw, which suits a screen that changes once, when the stick docks. For scale: Teddy's Avian Visitors uses a 13.3-inch Spectra 6 panel with a Raspberry Pi and sells assembled for $699.</p>
+</section>
+
+<section>
+  <h2>Build order</h2>
+  <ol class="steps">
+    <li>Carry a XIAO ESP32-C6 on a small battery for a week. Wake every minute, log Bluetooth and Wi-Fi names to flash. This answers whether your days are interesting before you spend on anything else.</li>
+    <li>Draw one real day on a reTerminal. Size each stamp by time heard and see if you want to look at it.</li>
+    <li>Add the BMA400 and gate the scans on motion. Measure the day's draw with a power profiler.</li>
+    <li>Wire in the FM chip with a sleeve antenna and see how many stations it names from a pocket.</li>
+    <li>Only then lay out the stick board and build the dock contacts.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf">Espressif: ESP32-C6 datasheet</a></li>
+    <li><a href="https://www.espressif.com/en/products/socs/esp32-c5">Espressif: ESP32-C5</a></li>
+    <li><a href="https://www.cnx-software.com/2026/01/16/xiao-esp32-c5-a-tiny-usb-c-iot-board-with-dual-band-wifi-6-bluetooth-5-0-le-zigbee-and-thread-connectivity/">CNX Software: XIAO ESP32-C5</a></li>
+    <li><a href="https://www.nordicsemi.com/Products/nRF54L15">Nordic: nRF54L15 (3.4 mA receive)</a></li>
+    <li><a href="https://www.hackster.io/news/seeed-studio-packs-ble-6-0-thread-matter-zigbee-and-more-into-the-new-xiao-nrf54l15-429ae1490e7a">Hackster: XIAO nRF54L15 pricing</a></li>
+    <li><a href="https://docs.nordicsemi.com/r/bundle/ps_nrf7002/page/chapters/elspec/doc/electrical_specification.html">Nordic: nRF7002 electrical specification (55 mA scan)</a></li>
+    <li><a href="https://www.digikey.com/en/product-highlight/n/nordic-semi/nrf7002-ek-evaluation-kit">DigiKey: nRF7002 pricing</a></li>
+    <li><a href="https://www.bosch-sensortec.com/products/motion-sensors/accelerometers/bma400/">Bosch: BMA400</a></li>
+    <li><a href="https://lcsc.com/product-detail/Motion-Sensors-Accelerometers_Bosch-Sensortec-BMA400_C437655.html">LCSC: BMA400 pricing</a></li>
+    <li><a href="https://www.sparkfun.com/sparkfun-micro-triple-axis-accelerometer-breakout-bma400-qwiic.html">SparkFun: BMA400 breakout</a></li>
+    <li><a href="https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1806121226_RDA-Microelectronics-RDA5807MP_C167245.pdf">RDA5807M datasheet</a></li>
+    <li><a href="https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/114993390/25835823">DigiKey: Wio-SX1262</a></li>
+    <li><a href="https://developers.google.com/nearby/fast-pair/specifications/service/provider">Google: Fast Pair advertising</a></li>
+    <li><a href="https://www.cnx-software.com/2025/09/06/reterminal-e1001-e1002-esp32-s3-monochrome-color-epaper-displays/">CNX Software: reTerminal E1001 and E1002</a></li>
+    <li><a href="https://www.waveshare.com/7.3inch-e-paper-hat-e.htm">Waveshare: 7.3-inch Spectra 6</a></li>
+    <li><a href="https://theodore.net/projects/AvianVisitors/">Teddy Warner: Avian Visitors</a></li>
+    <li><a href="https://github.com/Twarner491/AvianVisitors">AvianVisitors on GitHub</a></li>
+  </ul>
+</section>
+
+</div>
+
+</body></html>

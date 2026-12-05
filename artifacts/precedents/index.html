@@ -1,0 +1,416 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Radio Stamp Precedents</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column on e-ink grey; a stamp strip opens the page, a comparison
+   grid carries the argument, then the catalog runs as plain entries grouped by lineage. */
+:root {
+  --paper: #ECEFEB;
+  --surface: #F7F9F5;
+  --ink: #15212C;
+  --ink-2: #52606D;
+  --rule: #C6CDC7;
+  --blue: #2347A8;
+  --red: #B9352C;
+  --mine: #DDE5F6;
+  --s1: #D9E3F5;
+  --s2: #F2DAD5;
+  --s3: #DFE8CF;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161C; --surface: #18212A; --ink: #E5EAE6; --ink-2: #97A4B0; --rule: #2C3944;
+    --blue: #93B2FF; --red: #F0877E; --mine: #1C2B49; --s1: #1F2E4C; --s2: #45282A; --s3: #2A3823;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161C; --surface: #18212A; --ink: #E5EAE6; --ink-2: #97A4B0; --rule: #2C3944;
+  --blue: #93B2FF; --red: #F0877E; --mine: #1C2B49; --s1: #1F2E4C; --s2: #45282A; --s3: #2A3823;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.airmail { height: 9px; background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--paper) 14px 24px, var(--blue) 24px 38px, var(--paper) 38px 48px); }
+.wrap { max-width: 1060px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 72px; display: flex; flex-direction: column; gap: 56px; }
+section, header { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.12; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); font-weight: 700; letter-spacing: -0.02em; max-width: 18ch; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--blue); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); }
+.lead { font-size: 1.14rem; line-height: 1.5; }
+.quiet { color: var(--ink-2); font-size: 0.9rem; }
+.mono { font-family: var(--mono); font-size: 0.88em; }
+
+/* stamp strip */
+.strip { display: flex; flex-wrap: wrap; gap: 4px; }
+.stamp { flex: 1 1 148px; max-width: 190px; min-width: 0; border: 7px dotted var(--paper); padding: 10px 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+.stamp:nth-child(3n+1) { background: var(--s1); }
+.stamp:nth-child(3n+2) { background: var(--s2); }
+.stamp:nth-child(3n) { background: var(--s3); }
+.stamp .kind { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.stamp .name { font-family: var(--mono); font-size: 0.84rem; font-weight: 500; overflow-wrap: anywhere; line-height: 1.3; flex: 1; }
+.stamp .time { align-self: flex-end; font-family: var(--mono); font-size: 0.7rem; border: 1.5px solid var(--ink-2); color: var(--ink-2); border-radius: 999px; padding: 1px 8px; transform: rotate(-5deg); }
+
+/* nearest relatives */
+.nearest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.nearest > div { padding: 14px 18px 14px 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; border-bottom: 1px solid var(--rule); }
+.nearest .yr { font-family: var(--mono); font-size: 0.76rem; color: var(--ink-2); }
+.nearest p { font-size: 0.93rem; }
+
+/* comparison grid */
+.scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.grid { min-width: 720px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+tr:last-child > * { border-bottom: 0; }
+thead th { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); vertical-align: bottom; }
+.grid td { text-align: center; vertical-align: middle; }
+.grid thead th:not(:first-child) { text-align: center; width: 15%; }
+.grid tbody th { font-weight: 600; }
+.grid tbody th span { display: block; font-weight: 400; font-size: 0.8rem; color: var(--ink-2); }
+tr.mine > * { background: var(--mine); }
+.d { display: inline-block; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--ink); vertical-align: middle; }
+.d.f { background: var(--ink); }
+.d.h { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.86rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+
+/* catalog */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: 500 0.86rem var(--body); color: var(--ink); background: transparent; border: 1.5px solid var(--rule); border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+.chips button:hover { border-color: var(--ink-2); }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.group { display: flex; flex-direction: column; gap: 6px; padding-top: 22px; border-top: 2px solid var(--ink); }
+.group > p { color: var(--ink-2); }
+.entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); column-gap: 36px; }
+.entry { display: flex; flex-direction: column; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.entry header { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pm { flex: none; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); border: 1.5px solid var(--rule); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.entry p { font-size: 0.94rem; }
+.take b { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--blue); margin-right: 6px; }
+.caution .take b { color: var(--red); }
+.src { font-size: 0.82rem; }
+
+/* lists */
+.points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px 36px; }
+.points > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.points p { font-size: 0.95rem; }
+.radios { min-width: 680px; }
+.radios td:first-child { font-weight: 600; white-space: nowrap; }
+.sources { columns: 2 320px; column-gap: 36px; padding: 0; margin: 0; list-style: none; font-size: 0.86rem; }
+.sources li { break-inside: avoid; padding-block: 3px; overflow-wrap: anywhere; }
+</style>
+
+<div class="airmail" role="presentation"></div>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Prior-art survey &middot; 30 November 2026</div>
+  <h1>What came before the Radio Stamp Collector</h1>
+  <p class="lead">I found no product or project that does what you describe. Each half of it has a long history. Pocket devices have logged nearby radios since 2004, and people have kept radio contacts as keepsakes for a century. The open ground is the combination: a screenless, listen-only collector whose log is a personal keepsake revealed at home.</p>
+  <div class="strip" aria-label="Illustration of six collected stamps">
+    <div class="stamp"><span class="kind">Bluetooth LE</span><span class="name">Oral-B Toothbrush</span><span class="time">07:41</span></div>
+    <div class="stamp"><span class="kind">Wi-Fi</span><span class="name">Line9-Onboard-WiFi</span><span class="time">08:15</span></div>
+    <div class="stamp"><span class="kind">Wi-Fi Direct</span><span class="name">DIRECT-4C-HP ENVY 6000</span><span class="time">09:02</span></div>
+    <div class="stamp"><span class="kind">Wi-Fi</span><span class="name">CornerCafe-Guest</span><span class="time">12:30</span></div>
+    <div class="stamp"><span class="kind">Bluetooth LE</span><span class="name">S1a87a5a75f3df858C</span><span class="time">17:48</span></div>
+    <div class="stamp"><span class="kind">Bluetooth LE</span><span class="name">[TV] Samsung 7 Series</span><span class="time">21:10</span></div>
+  </div>
+  <p class="quiet">Illustration only: the kinds of names a day might hold. The fifth is the format a parked Tesla advertises. Notice there are no people in it, which the survey below explains.</p>
+</header>
+
+<section>
+  <h2>The four nearest relatives</h2>
+  <div class="nearest">
+    <div><span class="yr">2007 &middot; Sony CSL</span><h3>LifeTag</h3><p>A keychain logger that recorded Wi-Fi beacons every few minutes and nothing else, to reconstruct the owner's day afterward. The closest ancestor of the stick.</p></div>
+    <div><span class="yr">2020 &middot; Singapore</span><h3>TraceTogether Token</h3><p>A screenless pocket Bluetooth logger issued to a whole country. It proves the power budget works and shows what happens when others want the log.</p></div>
+    <div><span class="yr">2011 &middot; Nintendo</span><h3>StreetPass</h3><p>A closed 3DS collected a character from every other 3DS you walked past. The best evidence that pocket collecting, revealed later, is fun.</p></div>
+    <div><span class="yr">2017 &middot; Richard Vijgen</span><h3>WiFi Tapestry</h3><p>A woven wall hanging that changes color with the Wi-Fi activity in the room. The closest ancestor of the dock.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Side by side</h2>
+  <p>Five traits define your device. None of the thirteen closest precedents fully matches more than two of them.</p>
+  <div class="scroll">
+    <table class="grid">
+      <thead><tr><th>Project</th><th>Pocket, no screen</th><th>Listen-only</th><th>Several radios</th><th>Names kept as keepsakes</th><th>Day shown at home</th></tr></thead>
+      <tbody>
+        <tr class="mine"><th>Radio Stamp Collector<span>yours, as described</span></th><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d f"></i><span class="sr">yes</span></td></tr>
+        <tr><th>LifeTag<span>2007 &middot; Wi-Fi keychain logger</span></th><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d h"></i><span class="sr">partly</span></td></tr>
+        <tr><th>TraceTogether Token<span>2020 &middot; contact-tracing fob</span></th><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td></tr>
+        <tr><th>Reality Mining<span>2004 &middot; Bluetooth scans on phones</span></th><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td></tr>
+        <tr><th>Jabberwocky<span>2004 &middot; familiar-stranger app</span></th><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td></tr>
+        <tr><th>StreetPass<span>2011 &middot; Nintendo 3DS</span></th><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d h"></i><span class="sr">partly</span></td></tr>
+        <tr><th>WiGLE wardriving<span>2001 onward &middot; shared network map</span></th><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td></tr>
+        <tr><th>Pwnagotchi<span>2019 &middot; e-ink Wi-Fi pet</span></th><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d h"></i><span class="sr">partly</span></td></tr>
+        <tr><th>Flipper Zero<span>2020 &middot; pocket radio multi-tool</span></th><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td></tr>
+        <tr><th>OUI-SPY / Flock You<span>2025 &middot; thumb-sized detector</span></th><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td></tr>
+        <tr><th>ProbeKit<span>c. 2015 &middot; probe requests as butterflies</span></th><td><i class="d"></i><span class="sr">no</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d h"></i><span class="sr">partly</span></td></tr>
+        <tr><th>WiFi Tapestry<span>2017 &middot; thermochromic wall hanging</span></th><td><i class="d"></i><span class="sr">no</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d h"></i><span class="sr">partly</span></td></tr>
+        <tr><th>Chasing Your Tail<span>2022 &middot; am-I-followed detector</span></th><td><i class="d"></i><span class="sr">no</span></td><td><i class="d f"></i><span class="sr">yes</span></td><td><i class="d h"></i><span class="sr">partly</span></td><td><i class="d"></i><span class="sr">no</span></td><td><i class="d"></i><span class="sr">no</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend"><span><i class="d f"></i> has it</span><span><i class="d h"></i> partly</span><span><i class="d"></i> does not</span></div>
+  <p class="quiet">The marks are my reading of published descriptions, and a few are judgment calls. "Listen-only" is empty wherever the device also transmits: Bluetooth inquiry, two-way exchange, or deauthentication attacks.</p>
+</section>
+
+<section>
+  <h2>The catalog</h2>
+  <p>Twenty-nine precedents in six lineages. Each entry ends with what it offers your design.</p>
+  <div class="chips" role="group" aria-label="Filter by lineage">
+    <button type="button" id="chip-all" data-filter="all" aria-pressed="true">All 29</button>
+    <button type="button" id="chip-hobby" data-filter="hobby" aria-pressed="false">Collecting hobbies 5</button>
+    <button type="button" id="chip-loggers" data-filter="loggers" aria-pressed="false">Pocket loggers 6</button>
+    <button type="button" id="chip-hackers" data-filter="hackers" aria-pressed="false">Hacker handhelds 6</button>
+    <button type="button" id="chip-art" data-filter="art" aria-pressed="false">Art 5</button>
+    <button type="button" id="chip-docks" data-filter="docks" aria-pressed="false">Docks and timelines 5</button>
+    <button type="button" id="chip-caution" data-filter="caution" aria-pressed="false">Cautionary tales 2</button>
+  </div>
+
+  <div class="group" data-group="hobby">
+    <h3>Collecting hobbies</h3>
+    <p>The hobby is a century old. It supplies your metaphor and your reward loop.</p>
+    <div class="entries">
+      <article class="entry"><header><h3>QSL cards and DXing</h3><span class="pm">1920s on</span></header>
+        <p>Ham operators and shortwave listeners mail each other postcards confirming a contact and keep them in albums. The ARRL's DXCC award, begun in 1937, goes to anyone with confirmed contacts in 100 countries.</p>
+        <p class="take"><b>Take</b>This is literal radio stamp collecting. The prize is rarity and distance, and the proof is a designed object worth keeping.</p></article>
+      <article class="entry"><header><h3>Eki stamps</h3><span class="pm">1931 on</span></header>
+        <p>Japanese railway stations each keep a unique rubber stamp for travelers' notebooks. Stamp rallies turn a route into a set to complete.</p>
+        <p class="take"><b>Take</b>A stamp means "I was here." Wi-Fi network names are fixed in place, so they can play the same role.</p></article>
+      <article class="entry"><header><h3>StreetPass</h3><span class="pm">2011</span></header>
+        <p>A closed Nintendo 3DS in your bag swapped Mii characters with every other 3DS you walked past. Up to ten waited at the gate until you opened the console and greeted them, and they fed small games like Puzzle Swap.</p>
+        <p class="take"><b>Take</b>The reward came later, in a greeting ritual. Your dock is that gate.</p>
+        <a class="src" href="https://en.wikipedia.org/wiki/StreetPass_Mii_Plaza">Wikipedia: StreetPass Mii Plaza</a></article>
+      <article class="entry"><header><h3>Pokéwalker</h3><span class="pm">2009</span></header>
+        <p>A pedometer disc bundled with Pokémon HeartGold and SoulSilver. It rode in a pocket all day, then synced over infrared to show what you had found.</p>
+        <p class="take"><b>Take</b>Carry all day, reveal on return. The same shape as stick plus dock.</p></article>
+      <article class="entry"><header><h3>Lovegety and Poken</h3><span class="pm">1998, 2008</span></header>
+        <p>Lovegety was a Japanese keychain that beeped when a compatible stranger's unit came into range. Poken was a Swiss fob that two people touched together to swap contact cards, then plugged into USB to see a timeline of who they met.</p>
+        <p class="take"><b>Take</b>Both needed the other person to own one, and both faded. Yours works with radios that already exist.</p></article>
+    </div>
+  </div>
+
+  <div class="group" data-group="loggers">
+    <h3>Pocket loggers</h3>
+    <p>Research and public health have carried scanners in pockets for twenty years. This is your closest technical lineage.</p>
+    <div class="entries">
+      <article class="entry"><header><h3>Reality Mining</h3><span class="pm">2004&ndash;05</span></header>
+        <p>The MIT Media Lab gave 100 people Nokia 6600 phones that scanned for nearby Bluetooth devices every five minutes for nine months. The logs revealed friendships, routines and the rhythm of an organization.</p>
+        <p class="take"><b>Take</b>A day of radio sightings is a real diary, and a coarse scan interval was enough to write it.</p>
+        <a class="src" href="https://www.media.mit.edu/publications/reality-mining-sensing-complex-social-systems-2">MIT Media Lab paper</a></article>
+      <article class="entry"><header><h3>The Familiar Stranger and Jabberwocky</h3><span class="pm">2004</span></header>
+        <p>Eric Paulos and Elizabeth Goodman at Intel Research Berkeley built a phone app, and designed a body-worn device, that noticed the same strangers' radios recurring on your commute.</p>
+        <p class="take"><b>Take</b>The emotional idea closest to yours: recurring radios make a place feel familiar. Their paper's subtitle is "Anxiety, Comfort, and Play in Public Places," which is your design brief.</p>
+        <a class="src" href="https://hci.rwth-aachen.de/materials/conferences/CHI2004/1p223.pdf">CHI 2004 paper (PDF)</a></article>
+      <article class="entry"><header><h3>LifeTag</h3><span class="pm">2007</span></header>
+        <p>Jun Rekimoto's group at Sony CSL built a keychain-sized device that recorded Wi-Fi beacons every few minutes. The scans were converted afterward into a record of where the wearer had been, for what they called life pattern analysis.</p>
+        <p class="take"><b>Take</b>The nearest ancestor I found: a simple pocket logger with the intelligence deferred until it gets home. It treated the radio log as a route to location. You treat the names as the keepsake.</p>
+        <a class="src" href="https://lab.rekimoto.org/projects/lifetag/">Rekimoto Lab: LifeTag</a></article>
+      <article class="entry"><header><h3>Wardriving: Kismet and WiGLE</h3><span class="pm">2001 on</span></header>
+        <p>Hobbyists log every Wi-Fi network they pass and upload it to WiGLE's shared map, which now holds well over a billion networks plus Bluetooth devices and cell towers. Leaderboards rank the collectors.</p>
+        <p class="take"><b>Take</b>The existing community of radio collectors, and likely early buyers. They collect for coverage and rank, with GPS, and publish. Yours is private and about one person's day.</p>
+        <a class="src" href="https://en.wikipedia.org/wiki/WiGLE">Wikipedia: WiGLE</a></article>
+      <article class="entry"><header><h3>WarKitteh</h3><span class="pm">2014</span></header>
+        <p>Gene Bransfield fitted a cat collar with a Wi-Fi logger and GPS and let the cat map the neighbors' networks.</p>
+        <p class="take"><b>Take</b>A small collector on a body going about its day needs no screen. People found it both charming and unsettling, which is the reaction to plan for.</p></article>
+      <article class="entry"><header><h3>TraceTogether Token</h3><span class="pm">2020</span></header>
+        <p>Singapore issued a pocket Bluetooth token that logged encounters with other tokens for contact tracing. No screen, GPS, Wi-Fi or cellular, and no charger: it ran for months on one battery. Apple and Google ran the same idea on phones worldwide.</p>
+        <p class="take"><b>Take</b>Its engineers wrote that scanning costs far more current than advertising, so listening time is your battery budget. In 2021 Singapore disclosed that police could request the data, a lesson in logs outliving their purpose.</p>
+        <a class="src" href="https://xobs.io/trace-together-token-teardown/">Sean Cross's teardown</a></article>
+    </div>
+  </div>
+
+  <div class="group" data-group="hackers">
+    <h3>Hacker handhelds</h3>
+    <p>Pocket radio tools sell well. Nearly all are framed as offense or defense.</p>
+    <div class="entries">
+      <article class="entry"><header><h3>Pwnagotchi</h3><span class="pm">2019</span></header>
+        <p>A Raspberry Pi Zero with a small e-ink face. It collects Wi-Fi handshakes and its mood follows the haul, turning bored when nothing new appears.</p>
+        <p class="take"><b>Take</b>E-ink, a personality and a collection counter already work together. It attacks networks to get its handshakes, which is where yours should differ.</p>
+        <a class="src" href="https://evilsocket.net/2019/10/19/Weaponizing-and-Gamifying-AI-for-WiFi-Hacking-Presenting-Pwnagotchi-1-0-0">evilsocket: Pwnagotchi 1.0.0</a></article>
+      <article class="entry"><header><h3>Flipper Zero</h3><span class="pm">2020</span></header>
+        <p>A dolphin-themed pocket multi-tool for sub-GHz radio, RFID, NFC, infrared and Bluetooth. It raised millions on Kickstarter, then was delisted by Amazon and targeted by Canadian regulators.</p>
+        <p class="take"><b>Take</b>A friendly character sold a radio tool to a huge audience. It drew bans because it transmits. A listen-only device stays out of that fight.</p></article>
+      <article class="entry"><header><h3>ESP32 Marauder</h3><span class="pm">2020</span></header>
+        <p>Open firmware that turns a cheap ESP32 board into a Wi-Fi and Bluetooth scanner and attack tool.</p>
+        <p class="take"><b>Take</b>Scanning takes very little hardware. An ESP32 is a fine first prototype and too power-hungry for a pocket product.</p></article>
+      <article class="entry"><header><h3>OUI-SPY and Flock You</h3><span class="pm">2025</span></header>
+        <p>Colonel Panic's thumb-sized ESP32-S3 board scans Bluetooth LE and Wi-Fi for known signatures and buzzes when it finds surveillance cameras. One firmware mode also reads drone Remote ID.</p>
+        <p class="take"><b>Take</b>The current hobbyist form factor closest to yours. It looks for a watch-list. Yours keeps everything and judges nothing.</p>
+        <a class="src" href="https://github.com/colonelpanichacks/oui-spy">OUI-SPY on GitHub</a></article>
+      <article class="entry"><header><h3>Chasing Your Tail</h3><span class="pm">2022</span></header>
+        <p>Matt Edmondson's Raspberry Pi and Kismet rig flags any device still nearby after twenty minutes, to tell you whether you are being followed. It fills a shoebox-sized case.</p>
+        <p class="take"><b>Take</b>Your log yields the same safety feature for free: "this radio has been with you all day." The same log in other hands is a stalking tool.</p>
+        <a class="src" href="https://www.raspberrypi.com/news/homemade-anti-tracking-device/">Raspberry Pi News</a></article>
+      <article class="entry"><header><h3>AirGuard</h3><span class="pm">2021</span></header>
+        <p>An Android app from TU Darmstadt that passively scans for AirTags and other trackers travelling with you.</p>
+        <p class="take"><b>Take</b>A passive Bluetooth log with an obvious benefit to its owner. A possible dock feature.</p></article>
+    </div>
+  </div>
+
+  <div class="group" data-group="art">
+    <h3>Art that makes radio visible</h3>
+    <p>Artists have spent two decades drawing the invisible. They supply your visual language.</p>
+    <div class="entries">
+      <article class="entry"><header><h3>Hertzian Tales</h3><span class="pm">1999</span></header>
+        <p>Anthony Dunne's book named "Hertzian space," the electromagnetic landscape around electronic objects, and argued that designers should make it felt.</p>
+        <p class="take"><b>Take</b>The design-theory root of the whole idea. Worth reading before you design the display.</p></article>
+      <article class="entry"><header><h3>Immaterials: Light Painting WiFi</h3><span class="pm">2011</span></header>
+        <p>Timo Arnall, Jørn Knutsen and Einar Sneve Martinussen walked a four-metre rod of 80 LEDs through Oslo, drawing Wi-Fi signal strength into long-exposure photographs.</p>
+        <p class="take"><b>Take</b>Signal strength drawn as a line is beautiful. Your timeline could show how strongly each radio was heard, and for how long.</p>
+        <a class="src" href="https://makezine.com/2011/03/08/visualizing-wi-fi-signals-with-light-painting/">Make: light painting Wi-Fi</a></article>
+      <article class="entry"><header><h3>Phantom Terrains</h3><span class="pm">2014</span></header>
+        <p>Frank Swain and Daniel Jones streamed nearby Wi-Fi into hearing aids as sound, with network names and signal strength shaping the audio.</p>
+        <p class="take"><b>Take</b>Wearable, ambient and continuous. It showed that network names carry the character of a neighborhood.</p></article>
+      <article class="entry"><header><h3>ProbeKit</h3><span class="pm">c. 2015</span></header>
+        <p>Nick Briz and Brannon Dorsey captured the Wi-Fi probe requests phones send out and rendered each device as a one-of-a-kind butterfly in a collector's case.</p>
+        <p class="take"><b>Take</b>The closest metaphor to yours: radio sightings as specimens. It was a critique of how much phones leaked. Phones have since closed that leak, so this source of names is mostly gone.</p>
+        <a class="src" href="https://medium.com/@brannondorsey/wi-fi-is-broken-3f6054210fa5">Dorsey: The Perils of Probe Requests</a></article>
+      <article class="entry"><header><h3>Architecture of Radio and WiFi Tapestry</h3><span class="pm">2015, 2017</span></header>
+        <p>Richard Vijgen's app drew the cell, Wi-Fi and satellite signals around you. His later tapestry hangs on a wall and shifts between midnight blue and silver, through thermochromic yarn, as Wi-Fi activity in the room rises and falls.</p>
+        <p class="take"><b>Take</b>The tapestry is the nearest thing to your dock: a calm domestic object that shows radio. Vijgen compared it to a window that tells you the weather.</p>
+        <a class="src" href="https://www.dezeen.com/2017/11/22/thermochromic-tapestry-changes-colour-response-wifi-signals-richard-vijgen-dutch-design-week/">Dezeen: WiFi Tapestry</a></article>
+    </div>
+  </div>
+
+  <div class="group" data-group="docks">
+    <h3>Docks, tags and day timelines</h3>
+    <p>The other half of your product: a small thing that comes home to a base.</p>
+    <div class="entries">
+      <article class="entry"><header><h3>Fitbit Tracker</h3><span class="pm">2009</span></header>
+        <p>The first Fitbit was a clip that lived in a pocket and synced whenever it came near its base station, which also charged it.</p>
+        <p class="take"><b>Take</b>Pocket tracker plus home dock launched a category. Owners kept putting them through the laundry, so a fabric-covered stick should survive a wash.</p></article>
+      <article class="entry"><header><h3>Sony SmartBand and Lifelog</h3><span class="pm">2014</span></header>
+        <p>The sensor lived in a removable pill called the Core, separate from the band that held it. The Lifelog app drew each day as a scrolling timeline of movement, places, music and photos.</p>
+        <p class="take"><b>Take</b>A stick-shaped core that is separate from its holder, and a day timeline as the main view.</p></article>
+      <article class="entry"><header><h3>Narrative Clip</h3><span class="pm">2012</span></header>
+        <p>A screenless clip-on camera that took a photo every 30 seconds and sorted them into moments once plugged in.</p>
+        <p class="take"><b>Take</b>Passive capture with the reveal at docking. Bystanders disliked it and the company folded in 2016. Text names are far less charged than photos, though people will ask the same question.</p></article>
+      <article class="entry"><header><h3>Google Jacquard Tag</h3><span class="pm">2017</span></header>
+        <p>A flat electronic tag that tucked into a fabric pocket in the cuff of a Levi's jacket, and later into a shoe insole.</p>
+        <p class="take"><b>Take</b>Evidence that a stick living in fabric is wearable and rechargeable. It needed special garments and was discontinued. A pants pocket needs none.</p></article>
+      <article class="entry"><header><h3>TRMNL</h3><span class="pm">2024</span></header>
+        <p>A 7.5-inch e-ink display that wakes occasionally, fetches an image and sleeps, running for months on a battery. It has open firmware and a plugin system.</p>
+        <p class="take"><b>Take</b>You could prototype the display half as a TRMNL plugin before designing a custom frame.</p></article>
+    </div>
+  </div>
+
+  <div class="group caution" data-group="caution">
+    <h3>Cautionary tales</h3>
+    <p>The same technique, received very differently.</p>
+    <div class="entries">
+      <article class="entry"><header><h3>Renew's tracking bins</h3><span class="pm">2013</span></header>
+        <p>A dozen recycling bins in the City of London logged the Wi-Fi addresses of passing phones for ad targeting. The City ordered the collection stopped within days of press coverage.</p>
+        <p class="take"><b>Take</b>The identical technique read as surveillance because the collector was a company and the subjects were unaware. Who holds the log decides how it reads.</p>
+        <a class="src" href="https://www.npr.org/sections/thetwo-way/2013/08/12/211368209/london-puts-stop-to-sidewalk-bins-that-track-cellphones">NPR coverage</a></article>
+      <article class="entry"><header><h3>Google Street View Wi-Fi</h3><span class="pm">2010</span></header>
+        <p>Street View cars recorded fragments of traffic from open Wi-Fi networks while mapping them. A US appeals court held that capturing that content was not exempt from the Wiretap Act.</p>
+        <p class="take"><b>Take</b>Mapping network names survived and is standard practice. Capturing content did not. Store advertisements only, never traffic. This is a reading of the precedent, and a lawyer should confirm it for a product.</p>
+        <a class="src" href="https://en.wikipedia.org/wiki/Joffe_v._Google,_Inc.">Wikipedia: Joffe v. Google</a></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Where the open ground is</h2>
+  <div class="points">
+    <div><h3>The log is for its owner</h3><p>Every pocket logger so far served someone else: a researcher, a health authority, a leaderboard or a threat model. None presents the names to the person who carried it as something to keep.</p></div>
+    <div><h3>Listening only, by design</h3><p>The hacker tools transmit, and that is what gets them banned. The research tools ran on phones. A device that cannot transmit, has no screen and never joins a network is a distinct object.</p></div>
+    <div><h3>The reveal happens at home</h3><p>StreetPass and the Pokéwalker have the homecoming ritual. WiFi Tapestry has the calm domestic object. Nobody has joined those to a radio log.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What the precedents warn about</h2>
+  <div class="points">
+    <div><h3>Names are scarcer than they were</h3><p>Phones now change their Bluetooth address about every fifteen minutes, rarely advertise a name, and hide their Wi-Fi identity too. The collection will be places and things: networks, speakers, televisions, cars, printers. That is kinder to bystanders, and it defines what a rare stamp is.</p></div>
+    <div><h3>Listening is the battery</h3><p>TraceTogether's engineers found scanning the dominant cost. Bluetooth LE scans cheaply in short windows. Wi-Fi is the hungry one. Nordic's nRF7000 is a scan-only Wi-Fi chip made for this job, meant to sit beside a low-power Bluetooth chip.</p></div>
+    <div><h3>A list of names is a location history</h3><p>Network names pin down where you were, hour by hour. Keep the log on the stick and dock, make deletion easy, and decide early whether anything ever syncs to a server. European regulators treat device addresses as personal data.</p></div>
+    <div><h3>Transmitting changes the category</h3><p>Passive Bluetooth LE scanning and listening for Wi-Fi beacons send nothing. Active Wi-Fi scans and classic Bluetooth discovery do. Any product with a radio chip still needs FCC authorization, and pre-certified modules shorten that.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What each radio would put in the album</h2>
+  <p>You have not chosen radios yet. This is what the precedents found in each.</p>
+  <div class="scroll">
+    <table class="radios">
+      <thead><tr><th>Radio</th><th>What you would collect</th><th>Catch</th><th>Who has done it</th></tr></thead>
+      <tbody>
+        <tr><td>Wi-Fi beacons</td><td>Network names, the richest and most human text on the air. Fixed in place, so they mark where you were.</td><td>The most power per scan.</td><td>LifeTag, WiGLE, Phantom Terrains</td></tr>
+        <tr><td>Bluetooth LE adverts</td><td>Names of things: earbuds, speakers, TVs, cars, toothbrushes, trackers.</td><td>Phones mostly stay anonymous and rotate addresses.</td><td>TraceTogether, AirGuard, OUI-SPY</td></tr>
+        <tr><td>Drone Remote ID</td><td>The serial number of a drone overhead. US law requires drones to broadcast it over Bluetooth or Wi-Fi.</td><td>Rare, which may be the appeal.</td><td>OUI-SPY's Sky Spy mode</td></tr>
+        <tr><td>FM radio (RDS)</td><td>Station names, sent as an eight-character text field. A literal radio stamp.</td><td>Needs its own receiver chip and an antenna.</td><td>None found in a pocket logger</td></tr>
+        <tr><td>Wi-Fi probe requests</td><td>Once, the networks a passing phone remembered.</td><td>Phones stopped leaking these. Little left to collect.</td><td>ProbeKit, Renew's bins</td></tr>
+        <tr><td>Thread and Zigbee</td><td>A Thread network's name, or a Zigbee network ID.</td><td>Networks give names only when asked, which means transmitting. Passive listening hears encrypted traffic.</td><td>None found</td></tr>
+        <tr><td>Matter</td><td>A vendor and product ID while a new device waits to be set up.</td><td>Matter is not a radio. It rides on Wi-Fi and Thread, and shows on Bluetooth only during setup.</td><td>None found</td></tr>
+        <tr><td>LoRa (Meshtastic)</td><td>Node names that mesh users choose for themselves.</td><td>Needs a separate sub-GHz radio. Sparse outside hobbyist areas.</td><td>Meshtastic's own node lists</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>The name</h2>
+  <p>I found no hardware or signal-collecting product called Radio Stamp. Three unrelated uses turned up: "Radio Stamps," a feature about radio-themed postage stamps that began in 1990 on HCJB's shortwave program DX Partyline; a LINE sticker pack called RadioSTAMP; and a RadioStamp account on Submittable that takes essay submissions. I did not search the USPTO trademark database, which is the check that matters before you print anything.</p>
+</section>
+
+<section>
+  <h2>How far to trust this</h2>
+  <p>Entries with a source link were checked against that source today. Entries without one are from general knowledge, and a date may be off by a year. The search for a direct match covered web results for pocket radio-logging diaries and signal-collecting gadgets. It did not comb Kickstarter, Crowd Supply, Tindie or patent filings, where a small project could still be hiding.</p>
+  <ul class="sources">
+    <li><a href="https://lab.rekimoto.org/projects/lifetag/">Rekimoto Lab: LifeTag</a></li>
+    <li><a href="https://www.media.mit.edu/publications/reality-mining-sensing-complex-social-systems-2">MIT Media Lab: Reality Mining</a></li>
+    <li><a href="https://hci.rwth-aachen.de/materials/conferences/CHI2004/1p223.pdf">Paulos and Goodman: The Familiar Stranger</a></li>
+    <li><a href="https://xobs.io/trace-together-token-teardown/">Sean Cross: TraceTogether Token teardown</a></li>
+    <li><a href="https://www.tech.gov.sg/media/technews/2020-07-06-tracetogether-token-teardown">GovTech Singapore on the token</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/WiGLE">Wikipedia: WiGLE</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/StreetPass_Mii_Plaza">Wikipedia: StreetPass Mii Plaza</a></li>
+    <li><a href="https://evilsocket.net/2019/10/19/Weaponizing-and-Gamifying-AI-for-WiFi-Hacking-Presenting-Pwnagotchi-1-0-0">evilsocket: Pwnagotchi 1.0.0</a></li>
+    <li><a href="https://github.com/colonelpanichacks/oui-spy">OUI-SPY on GitHub</a></li>
+    <li><a href="https://hackaday.com/2025/09/26/detecting-surveillance-cameras-with-the-esp32">Hackaday: Flock You</a></li>
+    <li><a href="https://www.raspberrypi.com/news/homemade-anti-tracking-device/">Raspberry Pi News: Chasing Your Tail</a></li>
+    <li><a href="https://github.com/brannondorsey/ProbeKit">ProbeKit on GitHub</a></li>
+    <li><a href="https://medium.com/@brannondorsey/wi-fi-is-broken-3f6054210fa5">Dorsey: The Perils of Probe Requests</a></li>
+    <li><a href="https://makezine.com/2011/03/08/visualizing-wi-fi-signals-with-light-painting/">Make: Immaterials</a></li>
+    <li><a href="https://www.dezeen.com/2017/11/22/thermochromic-tapestry-changes-colour-response-wifi-signals-richard-vijgen-dutch-design-week/">Dezeen: WiFi Tapestry</a></li>
+    <li><a href="https://theglassroom.org/object/richard_vijgen-architecture_of_radio">The Glass Room: Architecture of Radio</a></li>
+    <li><a href="https://www.npr.org/sections/thetwo-way/2013/08/12/211368209/london-puts-stop-to-sidewalk-bins-that-track-cellphones">NPR: London's tracking bins</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Joffe_v._Google,_Inc.">Wikipedia: Joffe v. Google</a></li>
+    <li><a href="https://www.nordicsemi.com/Products/nRF7000">Nordic Semiconductor: nRF7000</a></li>
+    <li><a href="https://archive.org/details/radiostamps1">Internet Archive: Radio Stamps, episode 1</a></li>
+    <li><a href="https://store.line.me/stickershop/product/1661931/en">LINE Store: RadioSTAMP</a></li>
+    <li><a href="https://radiostamp.submittable.com/submit">RadioStamp on Submittable</a></li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('[data-filter]');
+  var groups = document.querySelectorAll('[data-group]');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.dataset.filter;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      groups.forEach(function (g) { g.hidden = f !== 'all' && g.dataset.group !== f; });
+    });
+  });
+})();
+</script>
+
+</body></html>

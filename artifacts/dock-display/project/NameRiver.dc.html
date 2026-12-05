@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Name river</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 940px; height: 560px; box-sizing: border-box; background: #EFEDE8; display: flex; align-items: center; justify-content: center">
+<div style="width: 916px; height: 540px; box-sizing: border-box; padding: 14px; border-radius: 4px; background-color: #B48A5C; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 7px); display: flex">
+<div style="background: #F4F1EA; padding: 16px">
+<div style="position: relative; width: 800px; height: 480px; background: #E9E7E0; color: #1D1D20; overflow: hidden; font-family: 'IBM Plex Mono', Menlo, monospace">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 14px; display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 22px; line-height: 1">Mon 30 Nov</h1>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.06em">14 OF 41 NAMED · BIGGER = HEARD LONGER</span>
+</div>
+
+<sc-for list="{{names}}" as="n" hint-placeholder-count="14">
+<div style="position: absolute; left: {{n.x}}px; top: {{n.y}}px; transform: {{n.tf}}; border-left: {{n.bl}}; border-right: {{n.br}}; padding: 0 5px; color: {{n.c}}; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: {{n.s}}px; line-height: 1.1; white-space: nowrap">{{n.t}}</div>
+</sc-for>
+
+<div style="position: absolute; left: 20px; top: 300px; width: 760px; height: 96px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 2px solid #1D1D20">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="60">
+<div style="flex: 1 1 0; height: {{b.h}}px; background: #1D1D20"></div>
+</sc-for>
+</div>
+<div style="position: absolute; left: 20px; top: 404px; width: 760px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 500">
+<span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 9px; display: flex; gap: 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #1D1D20"></span>REGULARS</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #2A4B8D"></span>SEEN BEFORE</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #A6342C"></span>NEW TODAY</span>
+<span style="margin-left: auto">EACH NAME STANDS WHERE IT WAS FIRST HEARD</span>
+</div>
+
+</div>
+</div>
+<div style="width: 56px; display: flex; align-items: center; justify-content: center">
+<div style="width: 44px; height: 472px; box-sizing: border-box; border-radius: 22px; background: #8A6540; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center">
+<div style="width: 34px; height: 454px; border-radius: 17px; background-color: #5E6B7A; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px)"></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":940,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+var T = [5,5,4,7,16,21,14,10,11,12,11,10,11,12,12,11,10,11,12,11,10,12,15,17,14,11,12,11,10,11,12,12,11,10,11,12,13,12,11,10,11,10,9,18,24,20,9,8,8,7,8,6,5,5,6,5,5,4,5,0];
+var K = '#1D1D20', BLUE = '#2A4B8D', RED = '#A6342C';
+var raw = [
+['Pretty Fly for a WiFi', 0, 54, 20, K, 0],
+['CornerCafe-Guest', 324, 56, 16, RED, 0],
+['S1a87…858C', 648, 58, 12, BLUE, 0],
+['Fernhill', 0, 84, 22, K, 0],
+['DIRECT-4C-HP ENVY', 122, 82, 30, RED, 0],
+['Nolan+Priya 5G', 704, 84, 18, RED, 0],
+['LE-Bose QC45', 130, 124, 24, BLUE, 0],
+['GVH5075_3A1F', 331, 128, 12, RED, 0],
+['STARLINK', 640, 128, 12, BLUE, 0],
+['Line9-Onboard', 52, 160, 15, K, 0],
+['[TV] Samsung 7 Series', 790, 160, 15, K, 1],
+['JBL Flip 6', 81, 184, 12, RED, 0],
+['fenix 6', 62, 204, 13, BLUE, 0],
+['Meridian-Staff', 95, 226, 36, K, 0]
+];
+var names = raw.map(function (r) {
+var x = Math.round(20 + r[1] / 900 * 760);
+var edge = '2px solid ' + r[4];
+return { t: r[0], x: x, y: r[2], s: r[3], c: r[4], tf: r[5] ? 'translateX(-100%)' : 'none', bl: r[5] ? 'none' : edge, br: r[5] ? edge : 'none' };
+});
+return { names: names, bars: T.map(function (n) { return { h: Math.round(n * 3.9) }; }) };
+}
+}
+</script>
+</body>
+</html>

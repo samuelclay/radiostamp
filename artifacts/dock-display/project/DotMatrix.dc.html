@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dot matrix</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 940px; height: 560px; box-sizing: border-box; background: #EFEDE8; display: flex; align-items: center; justify-content: center">
+<div style="width: 916px; height: 540px; box-sizing: border-box; padding: 14px; border-radius: 4px; background-color: #B48A5C; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 7px); display: flex">
+<div style="background: #F4F1EA; padding: 16px">
+<div style="position: relative; width: 800px; height: 480px; background: #E9E7E0; color: #1D1D20; overflow: hidden; font-family: 'IBM Plex Mono', Menlo, monospace">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 14px; display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 22px; line-height: 1">Mon 30 Nov</h1>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.06em">ONE DOT = ONE RADIO FOR 15 MIN</span>
+</div>
+
+<div style="position: absolute; left: 20px; top: 72px; width: 760px; height: 220px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 2px solid #1D1D20; padding-bottom: 3px">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="60">
+<div style="flex: 1 1 0; display: flex; flex-direction: column-reverse; align-items: center; gap: 2px">
+<sc-for list="{{col.dots}}" as="d" hint-placeholder-count="10">
+<div style="width: 7px; height: 7px; border-radius: 50%; background: {{d.bg}}"></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<sc-for list="{{marks}}" as="m" hint-placeholder-count="9">
+<div style="position: absolute; left: {{m.x}}px; top: {{m.y}}px; width: 16px; height: 16px; border-radius: 50%; background: #1D1D20; color: #E9E7E0; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{m.n}}</div>
+</sc-for>
+<div style="position: absolute; left: 20px; top: 300px; width: 760px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 500">
+<span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+</div>
+
+<div style="position: absolute; left: 20px; top: 326px; width: 760px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 8px">
+<sc-for list="{{marks}}" as="m" hint-placeholder-count="9">
+<div style="display: flex; gap: 6px; align-items: flex-start">
+<div style="flex: none; width: 16px; height: 16px; border-radius: 50%; background: #1D1D20; color: #E9E7E0; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{m.n}}</div>
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 5px; white-space: nowrap"><span style="background: {{m.bg}}; color: {{m.fg}}; font-size: 11px; font-weight: 600; padding: 0 4px; line-height: 15px">{{m.tag}}</span><span style="font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 13px; line-height: 15px">{{m.name}}</span></div>
+<div style="font-size: 11px; font-weight: 500; line-height: 13px">{{m.note}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 9px; display: flex; gap: 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1D1D20"></span>REGULARS</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2A4B8D"></span>SEEN BEFORE</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #A6342C"></span>NEW TODAY</span>
+</div>
+
+</div>
+</div>
+<div style="width: 56px; display: flex; align-items: center; justify-content: center">
+<div style="width: 44px; height: 472px; box-sizing: border-box; border-radius: 22px; background: #8A6540; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center">
+<div style="width: 34px; height: 454px; border-radius: 17px; background-color: #5E6B7A; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px)"></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":940,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+var T = [5,5,4,7,16,21,14,10,11,12,11,10,11,12,12,11,10,11,12,11,10,12,15,17,14,11,12,11,10,11,12,12,11,10,11,12,13,12,11,10,11,10,9,18,24,20,9,8,8,7,8,6,5,5,6,5,5,4,5,0];
+var K = '#1D1D20', BLUE = '#2A4B8D', RED = '#A6342C';
+var tags = { NEW: [RED, '#E9E7E0'], AGAIN: [BLUE, '#E9E7E0'], TOP: ['#D8B62C', K] };
+var NEWS = { 5: 3, 8: 1, 21: 2, 22: 4, 23: 3, 24: 2, 43: 3, 44: 4, 46: 5, 47: 4, 48: 3, 49: 3, 50: 3 };
+var cols = T.map(function (t, i) {
+var n = NEWS[i] || 0, a = 0, dots = [], j;
+if (i === 4 || i === 5 || i === 6 || i === 43 || i === 44 || i === 45) a = Math.round((t - n) * 0.5);
+else if (i >= 22 && i <= 24) a = 3;
+else if (i >= 7 && i <= 42) a = 2;
+else if (i >= 46 && i <= 50) a = 1;
+else if (i === 3) a = 1;
+for (j = 0; j < t - n - a; j++) dots.push({ bg: K });
+for (j = 0; j < a; j++) dots.push({ bg: BLUE });
+for (j = 0; j < n; j++) dots.push({ bg: RED });
+return { dots: dots };
+});
+var raw = [
+[5, 'NEW', 'JBL Flip 6', '08:21 · 9 min'],
+[8, 'NEW', 'DIRECT-4C-HP ENVY', '09:02 · stayed 7 h'],
+[14, 'TOP', 'Meridian-Staff', '8 h, most heard today'],
+[21, 'NEW', 'CornerCafe-Guest', '12:24 · 48 min'],
+[26, 'AGAIN', 'LE-Bose QC45', '13:40 · 3 days running'],
+[43, 'AGAIN', 'S1a87…858C', '17:48 · last seen 3 Oct'],
+[44, 'TOP', '24 at once', '18:02 · busiest of the day'],
+[46, 'NEW', 'Nolan+Priya 5G', '18:44 · 1 h 12 min'],
+[52, 'AGAIN', '[TV] Samsung 7 Series', '20:10 · 9 evenings running']
+];
+var marks = raw.map(function (r, k) {
+var i = r[0];
+return { n: k + 1, x: Math.round(20 + i * 12.7 - 3), y: Math.round(292 - T[i] * 9 - 22), tag: r[1], bg: tags[r[1]][0], fg: tags[r[1]][1], name: r[2], note: r[3] };
+});
+return { cols: cols, marks: marks };
+}
+}
+</script>
+</body>
+</html>

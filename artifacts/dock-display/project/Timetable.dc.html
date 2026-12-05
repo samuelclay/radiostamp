@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timetable</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 940px; height: 560px; box-sizing: border-box; background: #EFEDE8; display: flex; align-items: center; justify-content: center">
+<div style="width: 916px; height: 540px; box-sizing: border-box; padding: 14px; border-radius: 4px; background-color: #B48A5C; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 7px); display: flex">
+<div style="background: #F4F1EA; padding: 16px">
+<div style="position: relative; width: 800px; height: 480px; background: #E9E7E0; color: #1D1D20; overflow: hidden; font-family: 'IBM Plex Mono', Menlo, monospace">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 14px; display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 22px; line-height: 1">Mon 30 Nov</h1>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.06em">41 HEARD · 6 NEW · 9 AGAIN</span>
+</div>
+
+<div style="position: absolute; left: 20px; top: 48px; width: 760px; display: flex; flex-direction: column; border-top: 2px solid #1D1D20">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="15">
+<div style="height: 26px; box-sizing: border-box; border-bottom: 1px solid #1D1D20; display: flex; align-items: center; gap: 10px">
+<div style="flex: none; width: 28px; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 16px; line-height: 1">{{r.h}}</div>
+<div style="flex: none; width: 112px; font-size: 11px; font-weight: 500; white-space: nowrap">{{r.place}}</div>
+<div style="flex: none; width: 150px"><div style="width: {{r.w}}px; height: 10px; background: {{r.bar}}"></div></div>
+<div style="flex: none; width: 20px; font-size: 11px; font-weight: 600; text-align: right">{{r.n}}</div>
+<div style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap"><span style="background: {{r.bg}}; color: {{r.fg}}; font-size: 11px; font-weight: 600; padding: 0 4px; line-height: 15px">{{r.tag}}</span><span style="font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 14px; line-height: 16px">{{r.name}}</span></div>
+<div style="flex: none; font-size: 11px; font-weight: 500; white-space: nowrap">{{r.note}}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 9px; display: flex; gap: 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #A6342C"></span>NEW</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #2A4B8D"></span>AGAIN</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #D8B62C"></span>MOST HEARD</span>
+<span style="margin-left: auto">BAR = MOST RADIOS AT ONCE THAT HOUR</span>
+</div>
+
+</div>
+</div>
+<div style="width: 56px; display: flex; align-items: center; justify-content: center">
+<div style="width: 44px; height: 472px; box-sizing: border-box; border-radius: 22px; background: #8A6540; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center">
+<div style="width: 34px; height: 454px; border-radius: 17px; background-color: #5E6B7A; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px)"></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":940,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+var T = [5,5,4,7,16,21,14,10,11,12,11,10,11,12,12,11,10,11,12,11,10,12,15,17,14,11,12,11,10,11,12,12,11,10,11,12,13,12,11,10,11,10,9,18,24,20,9,8,8,7,8,6,5,5,6,5,5,4,5,0];
+var K = '#1D1D20', P = '#E9E7E0';
+var tags = { NEW: ['#A6342C', P], AGAIN: ['#2A4B8D', P], TOP: ['#D8B62C', K], '': [P, K] };
+var raw = [
+['07', 'Home', 'AGAIN', 'Oral-B Toothbrush', '07:35, as always'],
+['08', 'Rail → Office', 'NEW', 'JBL Flip 6', '9 min'],
+['09', 'Office', 'NEW', 'DIRECT-4C-HP ENVY', 'stayed 7 h'],
+['10', 'Office', 'TOP', 'Meridian-Staff', '8 h today'],
+['11', 'Office', '', '', 'nothing new'],
+['12', 'Somewhere new', 'NEW', 'CornerCafe-Guest', '48 min'],
+['13', 'Office', 'AGAIN', 'LE-Bose QC45', '3 days running'],
+['14', 'Office', '', '', 'nothing new'],
+['15', 'Office', '', '', 'nothing new'],
+['16', 'Office', '', '', 'nothing new'],
+['17', 'Office → Rail', 'AGAIN', 'S1a87…858C', 'last seen 3 Oct'],
+['18', 'Rail → new', 'NEW', 'Nolan+Priya 5G', '24 at once on the way'],
+['19', 'Somewhere new', '', '', 'left at 19:45'],
+['20', 'Home', 'AGAIN', '[TV] Samsung 7 Series', '9 evenings running'],
+['21', 'Home', '', '', 'docked 21:42']
+];
+var rows = raw.map(function (r, k) {
+var n = Math.max(T[k * 4], T[k * 4 + 1], T[k * 4 + 2], T[k * 4 + 3]);
+return { h: r[0], place: r[1], n: n, w: Math.round(n * 6), bar: r[2] ? tags[r[2]][0] : K, tag: r[2], bg: tags[r[2]][0], fg: tags[r[2]][1], name: r[3], note: r[4] };
+});
+return { rows: rows };
+}
+}
+</script>
+</body>
+</html>

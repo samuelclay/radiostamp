@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>While the stick is out</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 800px; height: 480px; background: #E9E7E0; color: #1D1D20; overflow: hidden; font-family: 'IBM Plex Mono', Menlo, monospace">
+
+<div style="position: absolute; left: 28px; right: 28px; top: 10px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 22px; line-height: 1">The album</h1>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.06em">1,283 STAMPS SINCE 14 FEB 2026</span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; letter-spacing: 0.04em">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #2A4B8D"></span>512 PLACES</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; box-sizing: border-box; border: 2px solid #2A4B8D"></span>281 STREET</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #A6342C"></span>188 AUDIO</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #3D6A49"></span>96 VEHICLES</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; box-sizing: border-box; border: 2px solid #3D6A49"></span>91 HOME</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #D8B62C"></span>74 SCREENS</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #1D1D20"></span>41 PRINTERS</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 28px; top: 64px; display: grid; grid-template-columns: repeat(8, 86px); grid-auto-rows: 90px; gap: 8px">
+<sc-for list="{{stamps}}" as="s" hint-placeholder-count="32">
+<div style="box-sizing: border-box; border: 4px dotted {{s.edge}}; background: {{s.bg}}; color: {{s.fg}}; padding: 5px 6px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-size: 11px; font-weight: 500">{{s.no}}</div>
+<div style="font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 12px; line-height: 1.1; overflow-wrap: anywhere">{{s.name}}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 28px; right: 28px; bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 500; letter-spacing: 0.06em">
+<span>STICK OUT SINCE 07:02</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #1D1D20"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A6342C"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #D8B62C"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #2A4B8D"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #3D6A49"></span></span>
+<span>REDRAWS WHEN IT DOCKS</span>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":800,"height":480}}'>
+class Component extends DCLogic {
+renderVals() {
+var P = '#E9E7E0', K = '#1D1D20';
+var kinds = {
+B: { edge: P, bg: '#2A4B8D', fg: P },
+W: { edge: '#2A4B8D', bg: P, fg: '#2A4B8D' },
+R: { edge: P, bg: '#A6342C', fg: P },
+G: { edge: P, bg: '#3D6A49', fg: P },
+L: { edge: '#3D6A49', bg: P, fg: '#2F5439' },
+Y: { edge: P, bg: '#D8B62C', fg: K },
+K: { edge: P, bg: K, fg: P },
+E: { edge: K, bg: P, fg: K }
+};
+var rows = [
+[1283, 'Nolan+Priya 5G', 'B'], [1282, 'S1a87…858C', 'G'], [1281, 'GVH5075_3A1F', 'L'], [1280, 'CornerCafe-Guest', 'B'],
+[1279, 'DIRECT-4C-HP ENVY', 'K'], [1278, 'JBL Flip 6', 'R'], [1277, 'S7c41…6e1C', 'G'], [1276, 'Roost-Guest', 'B'],
+[1275, '[LG] webOS TV', 'Y'], [1274, 'TurkeyTrot5G', 'B'], [1273, 'HP-Print-91', 'K'], [1272, 'Bose Mini II', 'R'],
+[1271, 'Rest Area WiFi', 'W'], [1270, 'Motel-Lobby', 'B'], [1269, 'Charge 4', 'R'], [1268, 'GVH5075_91B0', 'L'],
+[1267, 'Hendricks-2G', 'B'], [1266, 'Roku Express', 'Y'], [1265, 'S44e0…a17C', 'G'], [1264, 'Gate B22 Free', 'W'],
+[1263, 'LE-Bose QC45', 'R'], [1262, 'Pho-Guest', 'B'], [1261, 'fenix 7', 'R'], [1260, 'Kinsa_4F2A', 'L'],
+[1259, 'NETGEAR-Guest', 'W'], [1258, '[TV] Samsung Q60', 'Y'], [1257, 'Bakery_WiFi', 'B']
+];
+var stamps = rows.map(function (r) {
+var k = kinds[r[2]];
+return { no: 'Nº ' + r[0], name: r[1], edge: k.edge, bg: k.bg, fg: k.fg };
+});
+for (var i = 0; i < 5; i++) {
+stamps.push({ no: i === 0 ? 'Nº 1284' : '', name: i === 0 ? 'next' : '', edge: K, bg: P, fg: K });
+}
+return { stamps: stamps };
+}
+}
+</script>
+</body>
+</html>

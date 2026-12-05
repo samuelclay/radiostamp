@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Piano roll</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 940px; height: 560px; box-sizing: border-box; background: #EFEDE8; display: flex; align-items: center; justify-content: center">
+<div style="width: 916px; height: 540px; box-sizing: border-box; padding: 14px; border-radius: 4px; background-color: #B48A5C; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 7px); display: flex">
+<div style="background: #F4F1EA; padding: 16px">
+<div style="position: relative; width: 800px; height: 480px; background: #E9E7E0; color: #1D1D20; overflow: hidden; font-family: 'IBM Plex Mono', Menlo, monospace">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 14px; display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 22px; line-height: 1">Mon 30 Nov</h1>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.06em">41 RADIOS, ONE LINE EACH</span>
+</div>
+
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="41">
+<div style="position: absolute; left: 0; top: 0">
+<sc-for list="{{l.segs}}" as="s" hint-placeholder-count="2">
+<div style="position: absolute; left: {{s.x}}px; top: {{l.y}}px; width: {{s.w}}px; height: 5px; background: {{l.c}}"></div>
+</sc-for>
+<div style="position: absolute; left: {{l.lx}}px; top: {{l.ly}}px; background: #E9E7E0; color: {{l.tc}}; padding: 0 4px; font-size: 11px; font-weight: 600; line-height: 13px; white-space: nowrap">{{l.label}}</div>
+</div>
+</sc-for>
+
+<div style="position: absolute; left: 20px; top: 426px; width: 760px; display: flex; justify-content: space-between; border-top: 2px solid #1D1D20; padding-top: 3px; font-size: 11px; font-weight: 500">
+<span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 9px; display: flex; gap: 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #1D1D20"></span>REGULARS</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #2A4B8D"></span>SEEN BEFORE</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #A6342C"></span>NEW TODAY</span>
+<span style="margin-left: auto">IN ORDER OF FIRST APPEARANCE</span>
+</div>
+
+</div>
+</div>
+<div style="width: 56px; display: flex; align-items: center; justify-content: center">
+<div style="width: 44px; height: 472px; box-sizing: border-box; border-radius: 22px; background: #8A6540; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center">
+<div style="width: 34px; height: 454px; border-radius: 17px; background-color: #5E6B7A; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px)"></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":940,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+var C = { R: '#1D1D20', A: '#2A4B8D', N: '#A6342C' };
+var raw = [
+[[[0,50],[765,882]], 'R', 'Fernhill'],
+[[[0,48],[768,882]], 'R', ''],
+[[[0,49],[766,882]], 'R', ''],
+[[[35,41],[870,878]], 'R', ''],
+[[[50,58],[755,765]], 'R', ''],
+[[[52,96],[642,690]], 'R', 'Line9-Onboard'],
+[[[55,92]], 'A', ''],
+[[[58,95]], 'A', ''],
+[[[60,88]], 'A', ''],
+[[[62,94],[645,688]], 'A', 'fenix 6 · both rides'],
+[[[70,93]], 'A', ''],
+[[[81,90]], 'N', 'JBL Flip 6'],
+[[[95,320],[370,640]], 'R', 'Meridian-Staff · 8 h'],
+[[[95,320],[370,640]], 'R', ''],
+[[[96,318],[371,639]], 'R', ''],
+[[[100,315],[372,630]], 'R', ''],
+[[[110,318],[375,638]], 'R', ''],
+[[[122,320],[370,640]], 'N', 'DIRECT-4C-HP ENVY'],
+[[[130,300],[400,600]], 'A', 'LE-Bose QC45 · 3 days running'],
+[[[140,310],[380,520]], 'R', ''],
+[[[180,320],[372,636]], 'R', ''],
+[[[200,290]], 'R', ''],
+[[[324,372]], 'N', 'CornerCafe-Guest'],
+[[[326,370]], 'N', ''],
+[[[330,368]], 'N', ''],
+[[[331,362]], 'N', ''],
+[[[335,365]], 'A', ''],
+[[[340,366]], 'A', ''],
+[[[640,652]], 'A', ''],
+[[[646,689]], 'A', ''],
+[[[648,650]], 'A', 'S1a87…858C · last 3 Oct'],
+[[[650,686]], 'A', ''],
+[[[655,684]], 'N', ''],
+[[[658,688]], 'N', ''],
+[[[704,776]], 'N', 'Nolan+Priya 5G'],
+[[[706,775]], 'N', ''],
+[[[708,774]], 'N', ''],
+[[[712,770]], 'N', ''],
+[[[720,772]], 'A', ''],
+[[[790,880]], 'R', '[TV] Samsung 7 Series'],
+[[[800,812]], 'R', '']
+];
+var X = function (m) { return 20 + m / 900 * 760; };
+var lanes = raw.map(function (r, i) {
+var y = 52 + i * 9;
+var segs = r[0].map(function (s) { return { x: Math.round(X(s[0])), w: Math.max(3, Math.round((s[1] - s[0]) / 900 * 760)) }; });
+var end = X(r[0][0][1]);
+var right = end > 640;
+return { y: y, c: C[r[1]], tc: C[r[1]], segs: segs, label: r[2], lx: right ? Math.round(X(r[0][0][0]) - 8 - r[2].length * 6.7) : Math.round(end + 5), ly: r[2] ? y - 4 : -40 };
+});
+return { lanes: lanes };
+}
+}
+</script>
+</body>
+</html>

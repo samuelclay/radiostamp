@@ -1,0 +1,21 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+
+# Local gallery copy of renders/ (served on localhost)
+share/
+
+# Board build output and tool caches (see also boards/.gitignore)
+boards/node_modules/
+boards/dist/
+boards/.tscircuit/
+boards/.tscircuit-build-history/
+
+# Routing cache: only the entry for the board as committed is kept.
+# After tools/route.sh, replace this name with the new entry's.
+boards/.route-cache/*
+!boards/.route-cache/fb08604823c563dc.json
+
+# Third-party datasheets and reference designs (see reference/README.md)
+reference/datasheets/
+reference/nordic/

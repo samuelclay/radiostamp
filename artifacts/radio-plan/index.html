@@ -1,0 +1,263 @@
+<title>Radio Stamp Radio Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a selection sheet in the BOM page's system. One column; the verdict first,
+   then radios scored on three tests, the JLCPCB stock check, and one table per board. */
+:root {
+  --paper: #ECEFEB;
+  --surface: #F7F9F5;
+  --ink: #15212C;
+  --ink-2: #52606D;
+  --rule: #C6CDC7;
+  --blue: #2347A8;
+  --red: #B9352C;
+  --tint: #DDE5F6;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10161C; --surface: #18212A; --ink: #E5EAE6; --ink-2: #97A4B0; --rule: #2C3944;
+    --blue: #93B2FF; --red: #F0877E; --tint: #1C2B49;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10161C; --surface: #18212A; --ink: #E5EAE6; --ink-2: #97A4B0; --rule: #2C3944;
+  --blue: #93B2FF; --red: #F0877E; --tint: #1C2B49;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.airmail { height: 9px; background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--paper) 14px 24px, var(--blue) 24px 38px, var(--paper) 38px 48px); }
+.wrap { max-width: 1060px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 72px; display: flex; flex-direction: column; gap: 52px; }
+section, header { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.12; }
+h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; max-width: 20ch; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--blue); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); }
+.lead { font-size: 1.12rem; line-height: 1.5; }
+.quiet { color: var(--ink-2); font-size: 0.9rem; }
+.mono { font-family: var(--mono); font-size: 0.9em; }
+
+.sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); border-top: 2px solid var(--ink); }
+.sums > div { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sums .n { font-family: var(--display); font-size: 1.9rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.sums .l { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.sums p { font-size: 0.9rem; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+tr:last-child > * { border-bottom: 0; }
+thead th { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); vertical-align: bottom; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody td:first-child { font-weight: 600; }
+tr.total > * { background: var(--tint); font-weight: 600; }
+.radios { min-width: 860px; }
+.parts { min-width: 620px; }
+.v { display: inline-block; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; white-space: nowrap; border: 1.5px solid var(--ink); }
+.v.yes { background: var(--ink); color: var(--paper); }
+.v.no { border-color: var(--rule); color: var(--ink-2); }
+.est { color: var(--ink-2); font-weight: 400; }
+
+.bars { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.bar .cap { display: flex; justify-content: space-between; gap: 12px; font-size: 0.92rem; }
+.bar .cap b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.track { height: 14px; background: var(--surface); border: 1px solid var(--rule); }
+.fill { height: 100%; background: var(--ink); }
+.fill.alt { background: var(--blue); }
+
+.points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px 36px; }
+.points > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.points p { font-size: 0.95rem; }
+ol.steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; max-width: 68ch; }
+.sources { columns: 2 320px; column-gap: 36px; padding: 0; margin: 0; list-style: none; font-size: 0.86rem; }
+.sources li { break-inside: avoid; padding-block: 3px; overflow-wrap: anywhere; }
+.sums .n { overflow-wrap: anywhere; }
+.steps li { padding-left: 4px; }
+</style>
+
+<div class="airmail" role="presentation"></div>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Radio selection and board sketch &middot; 2 December 2026</div>
+  <h1>Which radios go in, on Nordic chips JLCPCB can build</h1>
+  <p class="lead">Five radios are worth including. Two Nordic chips cover four of them: an nRF54L15 hears Bluetooth LE and Thread or Zigbee, and an nRF70 Wi-Fi companion hears network names. A small FM chip adds the fifth, the station names and songs in the air where you stood. JLCPCB stocks the nRF54L15 today, so both boards can use it. The Wi-Fi and FM chips are the sourcing questions: only 9 of the easy-to-assemble Wi-Fi chip are in stock, and 31 of the FM chip. The stick's schematic is now drawn from Nordic's reference designs.</p>
+  <div class="sums">
+    <div><span class="l">Radios included</span><span class="n">5</span><p>Bluetooth LE, Wi-Fi 2.4 GHz, FM with song text, Drone Remote ID, Thread and Zigbee.</p></div>
+    <div><span class="l">Main chip, both boards</span><span class="n">nRF54L15</span><p>7,373 in stock at JLCPCB, $4.61 each.</p></div>
+    <div><span class="l">Wi-Fi chip</span><span class="n">9 in stock</span><p>nRF7001, 2.4 GHz only. The dual-band nRF7002 is pre-order.</p></div>
+    <div><span class="l">Hand soldering</span><span class="n">None</span><p>You plug in a battery, the display ribbon and a programmer.</p></div>
+  </div>
+  <p class="quiet">Stock and prices are from JLCPCB's parts library, read today while signed in to your account. Nothing was ordered or added to your parts library. Items marked <span class="est">est.</span> are carried over from the earlier BOM page or from memory and were not rechecked.</p>
+</header>
+
+<section>
+  <h2>Radios, scored on your three tests</h2>
+  <p>The tests are what the radio tells us, what a listen costs in power, and whether JLCPCB can assemble it onto a board. The first five are in. FM passes on content and power, and its antenna is the one thing still to prove.</p>
+  <div class="scroll">
+    <table class="radios">
+      <thead><tr><th>Radio</th><th>What it tells us</th><th>Power per listen</th><th>Chip</th><th>At JLCPCB</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Bluetooth LE adverts</td><td>Names of things, plus a maker ID and often a model ID for nameless ones. The busiest stream of the day. Includes long-range adverts, which the nRF54L15 also hears.</td><td>3.4 mA while listening</td><td>nRF54L15, built in</td><td>In stock</td><td><span class="v yes">Include</span></td></tr>
+        <tr><td>Wi-Fi beacons, 2.4 GHz</td><td>Network names. The most human text on the air, and each one marks a place.</td><td>56&ndash;60 mA for a couple of seconds. This is most of the battery.</td><td>nRF7001 or nRF7002</td><td>9 in stock, or pre-order</td><td><span class="v yes">Include</span></td></tr>
+        <tr><td>FM radio (RDS)</td><td>Station names, and a line of text that on many music stations is the artist and song playing right then. The only radio here that carries what people were listening to.</td><td>About 20 mA for 10&ndash;20 s per station <span class="est">est.</span></td><td>Si4705 or RDA5807M. Nordic makes no FM chip.</td><td>Pre-order, $0.16</td><td><span class="v yes">Include</span></td></tr>
+        <tr><td>Drone Remote ID</td><td>The serial number of a drone overhead. Rare, so it is a prize.</td><td>Free. It arrives inside the Bluetooth and Wi-Fi scans.</td><td>No extra part</td><td>&ndash;</td><td><span class="v yes">Include</span></td></tr>
+        <tr><td>Thread and Zigbee</td><td>A count of smart-home networks nearby. A listen-only device hears their traffic but cannot ask for names.</td><td>Short, on the same radio as Bluetooth</td><td>nRF54L15, built in</td><td>In stock</td><td><span class="v yes">Include as a count</span></td></tr>
+        <tr><td>Wi-Fi, 5 GHz</td><td>Mostly the same networks a second time.</td><td>Roughly doubles the Wi-Fi scan</td><td>nRF7002 only, plus a dual-band antenna path</td><td>Pre-order</td><td><span class="v no">Skip in version 1</span></td></tr>
+        <tr><td>LoRa (Meshtastic)</td><td>Node names from mesh hobbyists. Packets are rare, so a short listen usually hears nothing.</td><td>7.6 mA <span class="est">est.</span></td><td>SX1262. Not Nordic.</td><td>In stock, $3.21</td><td><span class="v no">Skip</span></td></tr>
+        <tr><td>Cellular and satellites</td><td>Satellites overhead. Possibly cell towers, which I did not confirm works without a SIM.</td><td>Tens of mA for 30 s or more <span class="est">est.</span></td><td>nRF9151</td><td>In stock, $21.22</td><td><span class="v no">Skip</span></td></tr>
+        <tr><td>Bluetooth Classic</td><td>Names of older headsets and car stereos.</td><td>&ndash;</td><td>No Nordic chip receives it, and discovery requires transmitting.</td><td>&ndash;</td><td><span class="v no">Not possible</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="quiet">Sub-GHz sensors and aircraft (ADS-B) keep their verdicts from the BOM page: skip in the stick. Power figures for Bluetooth and Wi-Fi are Nordic's published receive currents. A real day needs a measurement.</p>
+</section>
+
+<section>
+  <h2>What JLCPCB has</h2>
+  <p>Every part below can be placed by JLCPCB's assembly line. "Pre-order" means you pay first, JLCPCB buys the part, and it lands in your parts library for a later assembly order. The listings did not show a lead time for that.</p>
+  <div class="scroll">
+    <table class="radios">
+      <thead><tr><th>Part</th><th>Job</th><th>JLCPCB #</th><th>Package</th><th class="num">Stock</th><th class="num">Each</th><th>Use it?</th></tr></thead>
+      <tbody>
+        <tr><td>nRF54L15-QFAA</td><td>Main chip on both boards. Bluetooth LE, Thread, Zigbee.</td><td class="mono">C42458750</td><td>QFN-48, 6 &times; 6 mm</td><td class="num">7,373</td><td class="num">$4.61</td><td><span class="v yes">Yes</span></td></tr>
+        <tr><td>nRF7001-QFAA</td><td>Wi-Fi, 2.4 GHz only.</td><td class="mono">C20010662</td><td>QFN-48, 6 &times; 6 mm</td><td class="num">9</td><td class="num">$4.24</td><td><span class="v yes">Yes, first choice</span></td></tr>
+        <tr><td>nRF7002-QFAA</td><td>Wi-Fi, 2.4 and 5 GHz.</td><td class="mono">C5702018</td><td>QFN-48, 6 &times; 6 mm</td><td class="num">0</td><td class="num">$4.57 pre-order</td><td><span class="v">Fallback</span></td></tr>
+        <tr><td>nRF7000-QFAA</td><td>Wi-Fi, scan-only. The right-sized chip for a listener.</td><td class="mono">C22406710</td><td>QFN</td><td class="num">0</td><td class="num">$2.94 pre-order</td><td><span class="v">Fallback</span></td></tr>
+        <tr><td>nRF7002-CEAA</td><td>The same Wi-Fi chip in a chip-scale package.</td><td class="mono">C42186701</td><td>WLCSP</td><td class="num">1,500</td><td class="num">$4.89</td><td><span class="v no">Avoid</span></td></tr>
+        <tr><td>nPM1100</td><td>Nordic battery charger and regulator for the stick.</td><td class="mono">C5816773</td><td>QFN-24, 4 &times; 4 mm</td><td class="num">1,323</td><td class="num">$1.94</td><td><span class="v yes">Yes</span></td></tr>
+        <tr><td>LIS2DW12</td><td>Motion wake. Replaces the BMA400, which costs $14.73 here.</td><td class="mono">C189624</td><td>LGA-12, 2 &times; 2 mm</td><td class="num">21,376</td><td class="num">$0.90</td><td><span class="v yes">Yes</span></td></tr>
+        <tr><td>2450AT18D0100</td><td>2.4 GHz chip antenna. One, shared by both radio chips.</td><td class="mono">C17410360</td><td>1206</td><td class="num">371</td><td class="num">$0.99</td><td><span class="v yes">Yes</span></td></tr>
+        <tr><td>Si4705</td><td>FM with RDS and an input made for a short built-in antenna.</td><td class="mono">C1526114</td><td>QFN-20, 3 &times; 3 mm</td><td class="num">31</td><td class="num">$3.31</td><td><span class="v yes">Yes</span></td></tr>
+        <tr><td>RDA5807M</td><td>FM with RDS. Expects a longer wire antenna.</td><td class="mono">C82537</td><td>MSOP-10</td><td class="num">0</td><td class="num">$0.16 pre-order</td><td><span class="v">Fallback</span></td></tr>
+        <tr><td>W25Q128JVSIQ</td><td>16 MB of album storage on the display board.</td><td class="mono">C97521</td><td>SOIC-8</td><td class="num">89,155</td><td class="num">$2.15</td><td><span class="v yes">Yes</span></td></tr>
+        <tr><td>CH343P</td><td>USB-to-serial on the display board.</td><td class="mono">C2846043</td><td>QFN-16, 3 &times; 3 mm</td><td class="num">7,975</td><td class="num">$1.00</td><td><span class="v yes">Yes</span></td></tr>
+        <tr><td>50-pin FPC socket</td><td>The e-paper panel's ribbon clips in here.</td><td class="mono">C5362162</td><td>0.5 mm pitch</td><td class="num">1,496</td><td class="num">$0.15</td><td><span class="v yes">Yes</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="points">
+    <div><h3>Why not the chip-scale Wi-Fi part</h3><p>It is the only nRF7002 in stock, but JLCPCB lists it as standard assembly only with X-ray inspection required. Its ball spacing needs a finer, costlier board. The QFN versions sit on an ordinary four-layer board.</p></div>
+    <div><h3>Nordic chips I checked and passed over</h3><p>nRF54LM20A (4,299 in stock, $6.25) has built-in USB, but JLCPCB only stocks its 98-ball chip-scale package. nRF5340 (4,047, $7.25) has USB and costs more for an older two-core design. nRF52840 (37,261, $6.70) is the previous generation, and SDK v3.4 is the last release that supports the nRF52 family.</p></div>
+    <div><h3>The small parts, checked</h3><p>In stock: the antenna switch from Nordic's design (BGS12SN6, 31,962), all three crystals, and Nordic's exact radio tuning parts. Nordic's Wi-Fi output filter (LPF1005LL50R2400A, $0.03) is pre-order only; a TDK equivalent has 14 in stock. Still to pick for the display board: the USB-C socket, pogo contacts and e-paper boost parts.</p></div>
+    <div><h3>Standard assembly, on a panel</h3><p>Nordic's tuning parts are 0201 size. JLCPCB's economic assembly places nothing smaller than 0402, so the stick needs standard assembly. Standard assembly's smallest board is 70 &times; 70 mm, so the sticks are ordered several to a panel with rails.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The stick</h2>
+  <p>Two radio chips on a narrow four-layer board, sharing one chip antenna at the tip through a small switch, the way Nordic's own combined design does it. The schematic is drawn: 80 parts, all on one side. The outline is 11 &times; 70 mm <span class="est">est.</span> and may grow in layout.</p>
+  <div class="scroll">
+    <table class="parts">
+      <thead><tr><th>Block</th><th>Part</th><th>How it connects</th></tr></thead>
+      <tbody>
+        <tr><td>Main chip</td><td>nRF54L15</td><td>Runs everything. Listens to Bluetooth LE, Thread and Zigbee on the shared antenna. Keeps the day's log in its own 1.5 MB of memory, so the stick needs no storage chip.</td></tr>
+        <tr><td>Wi-Fi</td><td>nRF7001, or nRF7002</td><td>SPI and control lines to the main chip. Powered straight from the battery, because the charger's output reaches 5.2 V on the dock and this chip's limit is 4.5 V. Switched off between scans.</td></tr>
+        <tr><td>Motion</td><td>LIS2DW12</td><td>I2C and one interrupt line. Wakes the main chip when you start moving.</td></tr>
+        <tr><td>Power</td><td>nPM1100</td><td>Charges the cell from the dock's 5 V and regulates the supply for both chips.</td></tr>
+        <tr><td>Battery</td><td>LiPo, 100&ndash;150 mAh</td><td>Plugs into a socket JLCPCB fits. Bought separately.</td></tr>
+        <tr><td>Dock contacts</td><td>Six pads</td><td>5 V, ground, serial out, serial in, and the two programming lines. The dock then doubles as the programming jig.</td></tr>
+        <tr><td>FM</td><td>Si4705, or RDA5807M</td><td>I2C to the main chip. Its antenna is a wire that plugs into a small socket and lies along the battery. Sleeps at about 7 &micro;A between sweeps.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="quiet">The earlier estimate for the two Nordic chips, gated on motion, was 9 mAh a day. FM adds roughly 3 mAh a day at eight sweeps of four stations, for about 12 days on a 150 mAh cell <span class="est">est.</span></p>
+</section>
+
+<section>
+  <h2>FM, and the songs in the air</h2>
+  <p>FM stations send a slow text channel alongside the audio, called RDS. It carries an eight-character station name and a 64-character line called RadioText. Music stations commonly put the artist and title in that line, so a stamp can read "Z100 &middot; the song playing at 8:14 on the platform".</p>
+  <div class="points">
+    <div><h3>What a sweep does</h3><p>The chip steps across the band, stops on each station strong enough to decode, and waits for the station name and one full line of text. The stick keeps the raw line. Some stations also tag which part is the artist and which is the title, and US support for that tagging is patchy.</p></div>
+    <div><h3>What it will miss</h3><p>Stations that send only a slogan or an ad, and weak stations. This is analog FM text only. The richer song data on HD Radio needs a far hungrier chip <span class="est">est.</span></p></div>
+    <div><h3>The antenna decides it</h3><p>A proper FM antenna is 75 cm and the stick is under 15. A short antenna hears only strong local stations, which suits a stamp of where you stood. The Si4705 has an input built for a short trace or wire. A lanyard with a wire in it is close to the ideal length.</p></div>
+    <div><h3>The Si4705 is in stock</h3><p>JLCPCB has 31 at $3.31, so FM needs no pre-order. Its application note asks for an antenna of 10 cm or more, kept 5 mm clear of ground copper. The board is too narrow to hold that as a trace, so the antenna is a plug-in wire.</p></div>
+  </div>
+  <p class="quiet">Per-station time is my estimate from the RDS data rate. How many stations near you send song titles is unknown until a breakout board listens for an afternoon.</p>
+</section>
+
+<section>
+  <h2>The display board</h2>
+  <p>The same main chip drives the e-paper, so there is one chip and one toolchain to learn. It runs from USB power, so its consumption does not matter.</p>
+  <div class="scroll">
+    <table class="parts">
+      <thead><tr><th>Block</th><th>Part</th><th>How it connects</th></tr></thead>
+      <tbody>
+        <tr><td>Main chip</td><td>nRF54L15</td><td>Run at 3.0 V, the stick's voltage, so the dock contacts need no level shifting. Still to confirm that the panel accepts 3.0 V.</td></tr>
+        <tr><td>E-paper</td><td>50-pin socket and boost circuit</td><td>SPI to a 7.3-inch Spectra 6 panel (GDEP073E01, 800 &times; 480, six inks). The panel is bought separately and its ribbon clips in. A full redraw takes about 12 seconds.</td></tr>
+        <tr><td>Album storage</td><td>W25Q128</td><td>SPI. Holds every day's log and the stamp album.</td></tr>
+        <tr><td>USB-C</td><td>Socket and CH343P</td><td>Power, a serial console, and firmware updates for both boards after the first flash.</td></tr>
+        <tr><td>Stick cradle</td><td>Six pogo pins</td><td>Charges the stick, reads its log over serial, and passes its programming lines to a header.</td></tr>
+        <tr><td>Programming header</td><td>Small pin header</td><td>One for the dock's chip, one passed through from the stick. A programmer plugs in. Nothing to solder.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="quiet">A full image is 192 KB at 4 bits per pixel and the chip has 256 KB of memory, so the firmware draws the screen in strips and streams them to the panel.</p>
+</section>
+
+<section>
+  <h2>Firmware on the nRF Connect SDK</h2>
+  <p>The current stable line is v3.4, a long-term-support release, with v3.4.2 the newest patch I found. v3.5.0 is still in preview. I would build on v3.4.</p>
+  <div class="points">
+    <div><h3>Bluetooth LE</h3><p>The SDK's Bluetooth stack in observer-only mode with passive scanning, including extended and long-range adverts. The stick never advertises or connects.</p></div>
+    <div><h3>Wi-Fi</h3><p>The nRF70 driver built scan-only, running passive scans. Nordic ships a Wi-Fi scan sample for exactly this pair: an nRF54L15 kit with the nRF7002 EB II add-on. Nordic's docs call Wi-Fi on the nRF54L experimental and for low throughput. Scanning is low throughput.</p></div>
+    <div><h3>Thread and Zigbee</h3><p>The 802.15.4 radio driver in receive-only mode, taking turns with Bluetooth on the same radio. It counts the distinct networks it overhears.</p></div>
+    <div><h3>FM</h3><p>A small I2C driver that tunes, checks signal strength, and collects RDS text. The SDK has no FM driver, so this one is written from the chip's datasheet <span class="est">est.</span></p></div>
+    <div><h3>Sleep, storage, updates</h3><p>The motion chip's interrupt wakes the system. The log goes to the chip's internal memory. After one first flash with a programmer, MCUboot takes updates over the dock's USB serial port.</p></div>
+    <div><h3>Display</h3><p>I found no ready-made SDK driver for this panel. Expect a small SPI driver written from the panel maker's sample code <span class="est">est.</span></p></div>
+  </div>
+  <p class="quiet">The SDK option names behind these are from memory. I will check each against the v3.4 docs before writing code.</p>
+</section>
+
+<section>
+  <h2>Open questions</h2>
+  <div class="points">
+    <div><h3>How to get the Wi-Fi chip</h3><p>Nine nRF7001 chips cover a first run of five boards with spares, if they are still there when you order. Otherwise pre-order the nRF7002 or nRF7000 in QFN. All three come in the same 6 mm package. I have not confirmed they are drop-in replacements for each other.</p></div>
+    <div><h3>The second radio layout is the hard part</h3><p>Nordic's combined nRF54L15 and nRF7002 design (version 0.3) is published only for the chip-scale packages. The antenna sharing and pin assignments come from it; the part values come from Nordic's separate QFN layouts for each chip. The radio traces still have to be routed by hand to match those layouts.</p></div>
+    <div><h3>You need a programmer once per board</h3><p>Blank Nordic chips have no USB loader. An nRF54L15 development kit is the usual choice, because the firmware gets developed on it first anyway. Add the nRF7002 EB II and you have the stick's exact chip pair on the bench before any board exists.</p></div>
+  </div>
+  <ol class="steps">
+    <li>Decide on the Wi-Fi chip: buy the nine nRF7001 now, or pre-order the nRF7002.</li>
+    <li>Lay out the stick: place the 80 parts, route the radio traces by hand, and check the result in KiCad.</li>
+    <li>Prove Bluetooth and Wi-Fi scanning on the development kit and measure a real day's power.</li>
+    <li>Wire an FM breakout to the kit with a 15 cm antenna and count how many stations give a song title.</li>
+    <li>Draw the display board schematic.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://jlcpcb.com/parts">JLCPCB parts library</a> (stock and prices, 2 December 2026)</li>
+    <li><a href="https://www.nordicsemi.com/Products/nRF54L15">Nordic: nRF54L15</a> (3.4 mA receive)</li>
+    <li><a href="https://www.nordicsemi.com/Products/nRF54L15/Reference-layout">Nordic: nRF54L15 reference layouts</a> (QFN-48 layout 0.8)</li>
+    <li><a href="https://jlcpcb.com/capabilities/pcb-assembly-capabilities">JLCPCB: assembly capabilities</a> (economic and standard limits)</li>
+    <li><a href="https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/application-notes/AN383.pdf">Skyworks AN383</a> (FM antenna guidelines)</li>
+    <li><a href="https://www.nordicsemi.com/Products/nRF7002/Downloads">Nordic: nRF7002 downloads</a> (nRF54L15 + nRF7002 compact reference design)</li>
+    <li><a href="https://www.nordicsemi.com/Products/Development-hardware/nRF7002-EBII">Nordic: nRF7002 EB II</a></li>
+    <li><a href="https://nrfconnectdocs.nordicsemi.com/ncs/latest/zephyr/boards/shields/nrf7002eb2/doc/index.html">SDK docs: nRF7002 EB II shield</a> (experimental, low throughput)</li>
+    <li><a href="https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/samples/wifi/scan/README.html">SDK docs: Wi-Fi scan sample</a></li>
+    <li><a href="https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/releases_and_maturity/releases/release-notes-3.4.0.html">nRF Connect SDK v3.4.0 release notes</a></li>
+    <li><a href="https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/releases_and_maturity/releases/release-notes-3.4.2.html">nRF Connect SDK v3.4.2 release notes</a></li>
+    <li><a href="https://www.nordicsemi.com/Products/nRF54LM20A">Nordic: nRF54LM20A</a></li>
+    <li><a href="https://www.digikey.ie/en/products/detail/nordic-semiconductor-asa/NRF54LM20A-PAAA-R7/27685500">DigiKey: nRF54LM20A-PAAA</a> (98-ball package)</li>
+    <li><a href="https://www.cnx-software.com/2023/11/16/nordic-nrf7002-ek-wifi-6-arduino-shield-nrf7000-ssid-based-wi-fi-locationing/">CNX Software: nRF7000 scan-only chip</a></li>
+    <li><a href="https://www.skyworksinc.com/Products/Audio-and-Radio/Si4704-05-FM-Radio-Receivers/Si4705">Skyworks: Si4705</a> (RDS, short-antenna input)</li>
+    <li><a href="https://www.radioworld.com/news-and-business/rt-needs-vendor-station-support">Radio World: artist and title tagging in the US</a></li>
+    <li><a href="https://www.Wikipedia.org/wiki/RBDS">Wikipedia: Radio Data System</a></li>
+    <li><a href="https://www.good-display.com/product/533.html">Good Display: GDEP073E01</a> (SPI, 50 pins, 3.3 V)</li>
+    <li><a href="https://www.waveshare.com/7.3inch-e-paper-hat-e.htm">Waveshare: 7.3-inch Spectra 6</a> (12 s refresh)</li>
+  </ul>
+</section>
+
+</div>

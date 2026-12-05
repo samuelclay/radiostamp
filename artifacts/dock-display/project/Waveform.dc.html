@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Waveform</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 940px; height: 560px; box-sizing: border-box; background: #EFEDE8; display: flex; align-items: center; justify-content: center">
+<div style="width: 916px; height: 540px; box-sizing: border-box; padding: 14px; border-radius: 4px; background-color: #B48A5C; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 7px); display: flex">
+<div style="background: #F4F1EA; padding: 16px">
+<div style="position: relative; width: 800px; height: 480px; background: #E9E7E0; color: #1D1D20; overflow: hidden; font-family: 'IBM Plex Mono', Menlo, monospace">
+
+<div style="position: absolute; left: 20px; right: 20px; top: 14px; display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 22px; line-height: 1">Mon 30 Nov</h1>
+<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.06em">18 BLUETOOTH · 23 WI-FI</span>
+</div>
+
+<sc-for list="{{calls}}" as="c" hint-placeholder-count="8">
+<div style="position: absolute; left: 0; top: 0">
+<div style="position: absolute; left: {{c.sx}}px; top: {{c.sy}}px; width: 1px; height: {{c.sh}}px; background: #1D1D20"></div>
+<div style="position: absolute; left: {{c.x}}px; top: {{c.y}}px; transform: {{c.tf}}; display: flex; flex-direction: column; align-items: {{c.ai}}; gap: 1px; white-space: nowrap">
+<div style="display: flex; align-items: center; gap: 5px"><span style="background: {{c.bg}}; color: {{c.fg}}; font-size: 11px; font-weight: 600; padding: 0 4px; line-height: 15px">{{c.tag}}</span><span style="font-family: 'Bricolage Grotesque', 'Avenir Next', sans-serif; font-weight: 700; font-size: 13px; line-height: 15px">{{c.name}}</span></div>
+<div style="font-size: 11px; font-weight: 500; line-height: 13px">{{c.note}}</div>
+</div>
+</div>
+</sc-for>
+
+<div style="position: absolute; left: 20px; top: 122px; width: 760px; height: 120px; display: flex; align-items: flex-end; gap: 2px">
+<sc-for list="{{up}}" as="b" hint-placeholder-count="60">
+<div style="flex: 1 1 0; height: {{b.h}}px; background: {{b.bg}}"></div>
+</sc-for>
+</div>
+<div style="position: absolute; left: 20px; top: 244px; width: 760px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; line-height: 12px">
+<span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+</div>
+<div style="position: absolute; left: 20px; top: 258px; width: 760px; height: 130px; display: flex; align-items: flex-start; gap: 2px">
+<sc-for list="{{down}}" as="b" hint-placeholder-count="60">
+<div style="flex: 1 1 0; height: {{b.h}}px; background: {{b.bg}}"></div>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 20px; right: 20px; bottom: 9px; display: flex; gap: 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #A6342C"></span>NEW</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #2A4B8D"></span>AGAIN</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; background: #D8B62C"></span>MOST HEARD</span>
+<span style="margin-left: auto">BLUETOOTH ABOVE THE LINE · WI-FI BELOW</span>
+</div>
+
+</div>
+</div>
+<div style="width: 56px; display: flex; align-items: center; justify-content: center">
+<div style="width: 44px; height: 472px; box-sizing: border-box; border-radius: 22px; background: #8A6540; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center">
+<div style="width: 34px; height: 454px; border-radius: 17px; background-color: #5E6B7A; background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px)"></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":940,"height":560}}'>
+class Component extends DCLogic {
+renderVals() {
+var T = [5,5,4,7,16,21,14,10,11,12,11,10,11,12,12,11,10,11,12,11,10,12,15,17,14,11,12,11,10,11,12,12,11,10,11,12,13,12,11,10,11,10,9,18,24,20,9,8,8,7,8,6,5,5,6,5,5,4,5,0];
+var U = 9.5, K = '#1D1D20';
+var tags = { NEW: ['#A6342C', '#E9E7E0'], AGAIN: ['#2A4B8D', '#E9E7E0'], TOP: ['#D8B62C', '#1D1D20'] };
+var W = T.map(function (n) { return Math.round(n * 0.56); });
+var B = T.map(function (n, i) { return n - W[i]; });
+var up = B.map(function (n) { return { h: Math.round(n * U), bg: K }; });
+var down = W.map(function (n) { return { h: Math.round(n * U), bg: K }; });
+var raw = [
+[5, 'u', 0, 'NEW', 'JBL Flip 6', '9 min', 0],
+[26, 'u', 0, 'AGAIN', 'LE-Bose QC45', '3 days running', 0],
+[52, 'u', 0, 'AGAIN', '[TV] Samsung 7 Series', '9 evenings running', 1],
+[43, 'u', 1, 'AGAIN', 'S1a87…858C', 'last seen 3 Oct', 1],
+[8, 'd', 0, 'NEW', 'DIRECT-4C-HP ENVY', 'stayed 7 h', 0],
+[21, 'd', 1, 'NEW', 'CornerCafe-Guest', '48 min', 0],
+[30, 'd', 0, 'TOP', 'Meridian-Staff', '8 h today', 0],
+[46, 'd', 1, 'NEW', 'Nolan+Priya 5G', '1 h 12 min', 0]
+];
+var calls = raw.map(function (r) {
+var i = r[0], x = Math.round(20 + i * 12.7 + 5), y, sy, sh;
+if (r[1] === 'u') {
+y = 48 + r[2] * 34; sy = y + 31; sh = Math.max(0, Math.round(242 - B[i] * U - sy - 3));
+up[i].bg = tags[r[3]][0];
+} else {
+y = 392 + r[2] * 33; sy = Math.round(258 + W[i] * U + 3); sh = Math.max(0, y - sy - 2);
+down[i].bg = tags[r[3]][0];
+}
+return { x: x, y: y, sx: x, sy: sy, sh: sh, tf: r[6] ? 'translateX(-100%)' : 'none', ai: r[6] ? 'flex-end' : 'flex-start', tag: r[3], bg: tags[r[3]][0], fg: tags[r[3]][1], name: r[4], note: r[5] };
+});
+return { up: up, down: down, calls: calls };
+}
+}
+</script>
+</body>
+</html>
