@@ -29,12 +29,12 @@ A motion sensor (ST LIS2DW12) wakes the main chip only when the stick is moving.
 - **No soldering by hand.** JLCPCB assembles both boards from its parts library. The only things plugged in by hand are the cell, the FM antenna wire, the display ribbon and a programmer for the first flash.
 - **The cell sits in line** with the board, off its far end like a tongue, never stacked on it. It is a 3 mm thick cell, chosen thin over long battery life.
 - **One 2.4 GHz chip antenna** (Johanson 2450AT18D0100) on the board's lower edge, shared by Bluetooth and Wi-Fi through an antenna switch (Infineon BGS12SN6) that the Wi-Fi chip drives.
-- **FM antenna is a wire** on a small two-pin socket. FM wants a long antenna, and a 13 mm board that is mostly ground plane cannot hold one.
+- **FM antenna is a wire** on a small two-pin socket. FM wants a long antenna, and a 12.5 mm board that is mostly ground plane cannot hold one.
 - **Six dock pads** on the back of the stick's tip: 5 V, ground, serial out, serial in, and the two programming lines. Each pad is a 5 x 1 mm stripe along the stick, 1.6 mm apart, so a dock pin only ever slides along its own pad as the stick goes in. The dock is also the programming jig.
 - **Spring pins and magnets.** The dock's spring pins press on the pads from the side, and neodymium magnets hold the stick in.
 - **Wool felt cover, 1 mm thick**, on two plastic halves with a seam all round. It must come off, because it will be changed.
 - **Printed on a Bambu Lab H2C** (FDM): enclosure, jig and dock body.
-- **Stick board: 13 mm wide, 6 copper layers, 0.8 mm thick.**
+- **The stick PCB is 12.5 mm wide with six copper layers and 0.8 mm nominal thickness.**
   - At 11 mm the chips left no room for the vias every pin needs.
   - With 4 layers, about 40 routing runs left 5 of 178 connections unrouted at 13 mm. A 15 mm trial copy still left 2.
   - 6 layers routed completely, at about $16 more for five bare boards.
@@ -122,13 +122,15 @@ Waiting on a decision or a measurement:
 ## Next steps
 
 ### Stick board, before ordering
+
+The [board audit](board-audit.md) records the verified layout and open release items.
+
 - **Power traces.** Widen them: the cell's line to about 0.3 mm, and the 3.0 V and system supplies. Then re-route and re-run all checks.
 - **Stackup.** Confirm with JLCPCB, because their published 6-layer stackups start at 1.2 mm. Recompute the 50 ohm antenna trace width from it (today's 0.17 mm is an estimate, not from JLCPCB's figures).
 - **Second ground plane.** Consider one: today four of the six layers carry signals.
 - **nRF7001 layout rules:**
   - Implement the separate ground for its buck converter (BUCKVSS), as its reference layout does.
-  - Even out the two 40 MHz crystal traces (about 4.5 mm and 1.7 mm today).
-  - Move C203 closer to its pin (about 2 mm away).
+  - Shorten the 2.69 mm connection from U2 pin 15 to C203.
 - **Parts.** Replace or source the out-of-stock Wi-Fi filter. Check the remaining stock of the nRF7001 and Si4705 when ordering.
 - **Charger.** Set the charge current to the chosen cell.
 - **Ordering files.** Make the 4-up panel with rails, then the Gerber, parts list and placement files.

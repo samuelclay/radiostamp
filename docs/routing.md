@@ -1,6 +1,6 @@
 # Routing the stick
 
-The stick's board is tight: two 6 to 7 mm chips with 48 pins each on a 13 mm wide board, 178 connections, and most of them running the length of the board past the main chip. These notes record how it is routed, how a result is checked, and what was learned, so the next change does not start from scratch.
+The stick's board is tight: two 6 to 7 mm chips with 48 pins each on a 12.5 mm wide board, 178 connections, and most of them running the length of the board past the main chip. These notes record how it is routed, how a result is checked, and what was learned, so the next change does not start from scratch.
 
 ## How it is routed
 
@@ -32,7 +32,7 @@ All four must pass on a circuit.json from a real `STICK_ROUTE=1 tsci build` (not
 |---|---|
 | `STICK_ROUTE=1 tsci build stick.circuit.tsx` | 0 errors |
 | `tsci check shorts dist/stick/circuit.json` | No shorts |
-| `tools/kicad_check.sh dist/stick/circuit.json` | 0 unconnected. The only remarks are 12 `items_not_allowed`: the antenna's own pads and traces inside its copper-free window, which is intended. |
+| `tools/kicad_check.sh dist/stick/circuit.json` | 0 unconnected, 343 pads match, and zero silk violations. See the [audit](board-audit.md) for the 12 antenna exceptions and 84 footprint-library warnings. |
 | `python3 tools/clearance.py dist/stick/circuit.json` | 0 below 0.1 mm, 0 within 0.25 mm of the edge, 0 via holes closer than 0.2 mm |
 
 The clearance script alone is not enough: it once passed a board whose ground vias had lost the stubs joining them to their pads. The build and KiCad checks catch connectivity.

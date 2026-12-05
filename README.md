@@ -8,7 +8,7 @@ A felt-covered stick, about the size of a large popsicle stick, that listens to 
 
 | Part | State |
 |---|---|
-| Stick circuit board | Schematic, placement and routing done. 6 copper layers, 72.2 x 13 x 0.8 mm. Passes tscircuit's build checks, its shorts check and KiCad's design-rule check. Power traces still need widening before ordering. |
+| Stick circuit board | 72.2 × 12.5 × 0.8 mm, six layers. All 343 numbered pads match the tscircuit design. Zero shorts or unconnected items. See the [board audit and remaining fabrication work](docs/board-audit.md). |
 | Dock circuit board | Schematic done. Placement and routing not started. |
 | Enclosure and felt jig | Revised fabric-covered enclosure modeled in SolidCraft, with prototype print files. Printable felt stencil, forming nest and tucking plug are in [enclosure/felt-jig](enclosure/felt-jig/README.md). Physical fit testing pending. |
 | Dock body | Upright contact-cradle prototype in SolidCraft. Full display enclosure not started. |
@@ -45,6 +45,8 @@ The latest mechanical design is in [enclosure/solidcraft](enclosure/solidcraft/R
 | Exploded: felt, skin, chassis with board and cell, skin, felt. | The bare foot that sits in the dock: pin channel and magnets. |
 | ![Felt jig](renders/enclosure-jig.png) | ![Routed board](renders/stick-hero.png) |
 | Felt jig: cutting template, forming nest, tucking plug. | The routed board with a stand-in cell. |
+
+![Back of the PCB with labeled charging, serial and debug contacts](renders/stick-back.png)
 
 ![Copper by layer](renders/stick-routing-draft.png)
 
@@ -84,7 +86,7 @@ docs/routing.md says what a passing result looks like.
 python3 boards/tools/view.py boards/dist/stick/circuit.json renders/stick-routing-draft.png
 
 # Board render (Blender 5)
-cd boards && ./node_modules/.bin/tsci export dist/stick/circuit.json -f glb -o ../renders/stick-routed.glb
+cd boards && ./node_modules/.bin/tsci export dist/stick/circuit.json -f glb -o "$PWD/../renders/stick-routed.glb"
 cd ../renders && Blender -b --python render_stick.py -- stick-routed.glb stick -1
 
 # Enclosure and jig mock-ups
