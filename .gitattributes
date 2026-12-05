@@ -1,0 +1,3 @@
+*.pdf binary
+*.bas text eol=crlf
+*.step -text -diff
