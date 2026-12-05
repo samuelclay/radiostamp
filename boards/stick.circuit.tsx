@@ -166,6 +166,7 @@ export default () => (
             <smtpad
               key={label}
               shape="rect"
+              noSolderPaste
               width="5mm"
               height="1mm"
               pcbX={0}
@@ -176,6 +177,12 @@ export default () => (
         </footprint>
       }
     />
+
+    {["5V", "GND", "TX", "RX", "SWDIO", "SWCLK"].map((text, i) => (
+      <silkscreentext key={text} text={text} layer="bottom" fontSize="0.8mm"
+        pcbX={stickSpots.J1.x + 8.2} pcbY={(i - 2.5) * DOCK_PAD_PITCH} />
+    ))}
+    <silkscreentext text="RADIO STAMP" layer="bottom" fontSize="1mm" pcbX={0} pcbY={0} />
 
     {/* Static protection for the four signal contacts, which fingers touch. */}
     <TPD4E05U06DQAR
@@ -253,8 +260,17 @@ export default () => (
     <trace from="U1.P2_09" to="net.PMIC_ERR" />
 
     {/* Bring-up access on the back face */}
-    <testpoint name="TP1" {...p("TP1")} footprintVariant="pad" padShape="circle" padDiameter="1mm" layer="bottom" connections={{ pin1: "net.NRESET" }} />
-    <testpoint name="TP2" {...p("TP2")} footprintVariant="pad" padShape="circle" padDiameter="1mm" layer="bottom" connections={{ pin1: "net.VDD" }} />
-    <testpoint name="TP3" {...p("TP3")} footprintVariant="pad" padShape="circle" padDiameter="1mm" layer="bottom" connections={{ pin1: "net.VBAT" }} />
+    {([["TP1", "net.NRESET"], ["TP2", "net.VDD"], ["TP3", "net.VBAT"]] as const).map(([name, net]) => (
+      <testpoint
+        key={name}
+        name={name}
+        {...p(name)}
+        layer="bottom"
+        footprintVariant="pad"
+        padDiameter="1mm"
+        footprint={<footprint><smtpad shape="circle" radius="0.5mm" noSolderPaste portHints={["pin1"]} /></footprint>}
+        connections={{ pin1: net }}
+      />
+    ))}
   </board>
 )

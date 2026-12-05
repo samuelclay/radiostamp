@@ -115,20 +115,16 @@ export const StickRouting = ({ spots }: { spots: Placement }) => (
     <trace from="U8.GND1" to="U8.GND2" thickness={0.13} pcbPath={[]} />
     <trace from="U8.GND2" to="net.GND" thickness={0.13} pcbPath={[{ x: 0, y: -1.05, via: true, fromLayer: "top", toLayer: "bottom" }]} />
 
-    {/* ---- Below the Wi-Fi chip ----
-        40 MHz crystal, turned 90 degrees: its frame is (x, y) = (board dy,
-        -board dx). XON drops straight into the pad under it. XOP runs down
-        between C215 and the crystal, under it, and up into the far pad. */}
-    <trace from="X201.OSC2" to="U2.XON" thickness={0.13} pcbPath={[{ x: 0.65, y: 0.65 }]} />
-    <trace
-      from="X201.OSC1"
-      to="U2.XOP"
-      thickness={0.13}
-      pcbPath={[{ x: -1.6, y: -0.45 }, { x: -1.75, y: -0.3 }, { x: -1.75, y: 0.87 }, { x: -1.6, y: 1.02 }, { x: 1.75, y: 1.02 }]}
-    />
-    {/* The crystal's two case pads, each to the ground plane beside it. */}
-    <trace from="X201.NC2" to="net.GND" thickness={0.13} pcbPath={[{ x: -1.35, y: 0.45, via: true, fromLayer: "top", toLayer: "bottom" }]} />
-    <trace from="X201.NC1" to="net.GND" thickness={0.13} pcbPath={[{ x: 0.65, y: -1.05, via: true, fromLayer: "top", toLayer: "bottom" }]} />
+    {/* 40 MHz crystal. Both oscillator leads stay on top. XOP skirts the left
+        case pad. XON crosses above it and enters the right signal pad. */}
+    <trace from="X201.OSC1" to="U2.XOP" thickness={0.13}
+      pcbPath={[{ x: -1.15, y: -0.45 }, { x: -1.28, y: -0.32 }, { x: -1.28, y: 1.7 }]} />
+    <trace from="X201.OSC2" to="U2.XON" thickness={0.13}
+      pcbPath={[{ x: 0.65, y: 0.87 }, { x: 0.35, y: 1.17 }, { x: -0.62, y: 1.17 }, { x: -0.95, y: 1.5 }]} />
+    <trace from="X201.NC2" to="net.GND" thickness={0.13}
+      pcbPath={[{ x: -0.05, y: 0.45, via: true, fromLayer: "top", toLayer: "bottom" }]} />
+    <trace from="X201.NC1" to="net.GND" thickness={0.13}
+      pcbPath={[{ x: 0.65, y: -1.10, via: true, fromLayer: "top", toLayer: "bottom" }]} />
     {/* The two pins right of the crystal pins, each to its capacitor: nested
         L shapes, the inner pin on the upper line. (U2's frame, see above.) */}
     <trace from="U2.AFEVBAT" to="C205.pin1" maxLength="6mm" thickness={0.13} pcbPath={[{ x: 3.5, y: 0.6 }, { x: 3.65, y: 0.75 }, { x: 3.65, y: 3.02 }, { x: 3.8, y: 3.17 }]} />

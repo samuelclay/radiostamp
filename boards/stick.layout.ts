@@ -29,9 +29,9 @@ const U2_T = U1_T + 23.23 // Wi-Fi chip
 const J2_T = U2_T + 11.57 // cell socket
 
 export const BOARD_LENGTH = +(J2_T + 5.2).toFixed(1)
-// 13 mm: at 11 mm the two 6 mm chips left no room beside their pins for the
-// vias every signal needs, and the board could not be routed.
-export const BOARD_WIDTH = 13
+// 12.5 mm leaves a 0.25 mm copper-to-edge margin after moving the MCU
+// and rotating the Wi-Fi crystal. See docs/board-audit.md.
+export const BOARD_WIDTH = 12.5
 // 6 copper layers: top for parts, layer 2 a solid ground plane, four for
 // routing. With 4 layers (two for routing) the best run left 5 of the 178
 // connections unrouted at this width: the main chip's own vias fence it in,
@@ -50,7 +50,7 @@ const t = (mm: number) => +(mm - HALF).toFixed(3)
 // The main chip, its radio chain and the antenna switch share one line, set
 // a little above centre: the chip's lower pin row carries most of the long
 // signals and needs room for two rows of vias before the board edge.
-const RADIO_Y = -0.4
+const RADIO_Y = -0.65
 const U1 = { x: t(U1_T), y: RADIO_Y }
 
 /** Main-chip parts, relative to the chip centre. Reused on the display board. */
@@ -119,14 +119,14 @@ const wifiSpots: Placement = {
   R202: { x: -4.7, y: 1.25 },
   // Below the chip, each capacitor straight under its own pin. C213 and C215
   // sit close; C203's pin is between theirs, so it sits further down and its
-  // trace runs between them. The crystal is turned so XON drops straight
-  // into it; the two capacitors right of it take the next two pins.
+  // trace runs between them. The two capacitors to the right of the crystal
+  // leave room for the XON lead into its top-right pad.
   C213: { x: -1.8, y: -4.48, rot: 270 },
   C215: { x: -1.0, y: -4.48, rot: 270 },
   C203: { x: -1.4, y: -6.0, rot: 270 },
-  X201: { x: 0.45, y: -5.35, rot: 90 },
-  C216: { x: 2.17, y: -4.76, rot: 270 },
-  C205: { x: 3.17, y: -4.71, rot: 270 },
+  X201: { x: 0.75, y: -5.6 },
+  C216: { x: 2.57, y: -4.76, rot: 270 },
+  C205: { x: 3.57, y: -4.71, rot: 270 },
   // away from the antenna: the chip's own buck converter
   C201: { x: 5.95, y: -3.6 },
   L201: { x: 7.6, y: -1.45 },
