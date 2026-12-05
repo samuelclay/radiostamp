@@ -1,0 +1,167 @@
+{
+  "commands": [
+    {
+      "command": "solid.move",
+      "params": {
+        "name": "Stand assembled stick upright",
+        "bodies": [
+          "Rear skin",
+          "Front skin",
+          "Chassis",
+          "Magnet 1",
+          "Magnet 2",
+          "Battery placeholder",
+          "Rear felt",
+          "Front felt",
+          "Contact 1",
+          "Contact 2",
+          "Contact 3",
+          "Contact 4",
+          "Contact 5",
+          "Contact 6",
+          "Dock cradle",
+          "Pogo 1",
+          "Pogo 2",
+          "Pogo 3",
+          "Pogo 4",
+          "Pogo 5",
+          "Pogo 6",
+          "Dock magnet 1",
+          "Dock magnet 2"
+        ],
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "angle": "-90 deg",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "translate": [
+          0,
+          0,
+          9.45
+        ]
+      }
+    },
+    {
+      "command": "occurrence.move",
+      "params": {
+        "occurrence": "Routed stick PCB",
+        "matrix": [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          9.45
+        ],
+        "move_grounded": true
+      }
+    },
+    {
+      "command": "browser.visibility",
+      "params": {
+        "items": [
+          "Front felt",
+          "Front skin"
+        ],
+        "visible": true
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "explode",
+        "expression": "0"
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "name": "Explode front skin",
+        "bodies": [
+          "Front skin"
+        ],
+        "translate": [
+          "-explode",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "name": "Explode front felt",
+        "bodies": [
+          "Front felt"
+        ],
+        "translate": [
+          "-2*explode",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "name": "Explode rear skin",
+        "bodies": [
+          "Rear skin"
+        ],
+        "translate": [
+          "explode",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "name": "Explode rear felt",
+        "bodies": [
+          "Rear felt"
+        ],
+        "translate": [
+          "2*explode",
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "command": "solid.move",
+      "params": {
+        "name": "Explode docking interface",
+        "bodies": [
+          "Dock cradle",
+          "Pogo 1",
+          "Pogo 2",
+          "Pogo 3",
+          "Pogo 4",
+          "Pogo 5",
+          "Pogo 6",
+          "Dock magnet 1",
+          "Dock magnet 2"
+        ],
+        "translate": [
+          0,
+          0,
+          "-explode"
+        ]
+      }
+    }
+  ]
+}

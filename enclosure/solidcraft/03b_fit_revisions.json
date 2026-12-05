@@ -1,0 +1,220 @@
+{
+  "commands": [
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Rear rim fold straight",
+        "set": {
+          "length": "end_centre-(skin_start-0.01)",
+          "width": "2*(skin_hw+0.01)",
+          "height": "plastic_h/2-0.02-rim_h",
+          "corner": [
+            "skin_start-0.01",
+            "-(skin_hw+0.01)",
+            "rim_h"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Rear rim fold round end",
+        "set": {
+          "radius": "skin_hw+0.01",
+          "height": "plastic_h/2-0.02-rim_h",
+          "base": [
+            "end_centre",
+            0,
+            "rim_h"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Rear rim fold hollow tool straight",
+        "set": {
+          "length": "end_centre-(frame_start-0.02)",
+          "width": "2*(frame_hw+0.02)",
+          "height": "plastic_h/2+0.02-rim_h",
+          "corner": [
+            "frame_start-0.02",
+            "-(frame_hw+0.02)",
+            "rim_h-0.02"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Rear rim fold hollow tool round end",
+        "set": {
+          "radius": "frame_hw+0.02",
+          "height": "plastic_h/2+0.02-rim_h",
+          "base": [
+            "end_centre",
+            0,
+            "rim_h-0.02"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Rear tuck straight",
+        "set": {
+          "length": "end_centre-(skin_start+skin_t+0.02)",
+          "width": "2*(skin_hw-skin_t-0.02)",
+          "height": "rim_h-skin_t-0.095",
+          "corner": [
+            "skin_start+skin_t+0.02",
+            "-(skin_hw-skin_t-0.02)",
+            "skin_t+0.1"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Rear tuck round end",
+        "set": {
+          "radius": "skin_hw-skin_t-0.02",
+          "height": "rim_h-skin_t-0.095",
+          "base": [
+            "end_centre",
+            0,
+            "skin_t+0.1"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Rear tuck hollow tool straight",
+        "set": {
+          "length": "end_centre-(frame_start-0.02)",
+          "width": "2*(frame_hw+0.02)",
+          "height": "rim_h-skin_t-0.055",
+          "corner": [
+            "frame_start-0.02",
+            "-(frame_hw+0.02)",
+            "skin_t+0.08"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Rear tuck hollow tool round end",
+        "set": {
+          "radius": "frame_hw+0.02",
+          "height": "rim_h-skin_t-0.055",
+          "base": [
+            "end_centre",
+            0,
+            "skin_t+0.08"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Tip magnet pocket 1",
+        "set": {
+          "base": [
+            -2,
+            -4.5,
+            "skin_t+0.05"
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Tip magnet pocket 2",
+        "set": {
+          "base": [
+            -2,
+            4.5,
+            "skin_t+0.05"
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Tip magnet 1",
+        "set": {
+          "base": [
+            -2,
+            -4.5,
+            "skin_t+0.1"
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Tip magnet 2",
+        "set": {
+          "base": [
+            -2,
+            4.5,
+            "skin_t+0.1"
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "Chassis tip tuck clearance",
+        "body": "Chassis",
+        "edges": [
+          [
+            -3.75,
+            -7.75,
+            3.175
+          ],
+          [
+            -3.75,
+            7.75,
+            3.175
+          ]
+        ],
+        "radius": 0.5
+      }
+    }
+  ]
+}

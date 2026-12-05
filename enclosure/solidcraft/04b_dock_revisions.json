@@ -1,0 +1,111 @@
+{
+  "commands": [
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Cradle backplate",
+        "set": {
+          "length": "12-skin_start+felt_t",
+          "corner": [
+            "skin_start-felt_t",
+            "-felt_hw-dock_clearance-2",
+            "-felt_t-dock_clearance-2"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Fabric covered tip landing",
+        "set": {
+          "corner": [
+            "skin_start-felt_t-3",
+            "-felt_hw-dock_clearance-2",
+            "-felt_t-dock_clearance-2"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Dock side guide -1",
+        "set": {
+          "corner": [
+            "skin_start-felt_t",
+            "-felt_hw-dock_clearance-2",
+            "-felt_t-dock_clearance-2"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Dock side guide 1",
+        "set": {
+          "corner": [
+            "skin_start-felt_t",
+            "felt_hw+dock_clearance",
+            "-felt_t-dock_clearance-2"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Dock magnet seat 1",
+        "set": {
+          "base": [
+            -2,
+            -4.5,
+            "-felt_t-dock_clearance"
+          ],
+          "height": "magnet_t+0.15"
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Dock magnet seat 2",
+        "set": {
+          "base": [
+            -2,
+            4.5,
+            "-felt_t-dock_clearance"
+          ],
+          "height": "magnet_t+0.15"
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Dock magnet 1",
+        "set": {
+          "base": [
+            -2,
+            -4.5,
+            "-felt_t-dock_clearance-magnet_t-0.05"
+          ]
+        }
+      }
+    },
+    {
+      "command": "timeline.edit",
+      "params": {
+        "feature": "Dock magnet 2",
+        "set": {
+          "base": [
+            -2,
+            4.5,
+            "-felt_t-dock_clearance-magnet_t-0.05"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -19,3 +19,7 @@ boards/.route-cache/*
 # Third-party datasheets and reference designs (see reference/README.md)
 reference/datasheets/
 reference/nordic/
+
+# SolidCraft session locks and Python bytecode
+.~*.sc.lock
+__pycache__/

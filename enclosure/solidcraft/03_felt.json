@@ -1,0 +1,504 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Rear felt straight",
+        "body_name": "Rear felt",
+        "length": "end_centre - (skin_start-felt_t)",
+        "width": "2*(felt_hw)",
+        "height": "plastic_h/2+felt_t-0.02",
+        "corner": [
+          "skin_start-felt_t",
+          "-(felt_hw)",
+          "-felt_t"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Rear felt round end",
+        "radius": "felt_hw",
+        "height": "plastic_h/2+felt_t-0.02",
+        "base": [
+          "end_centre",
+          0,
+          "-felt_t"
+        ],
+        "operation": "join",
+        "targets": [
+          "Rear felt"
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "Felt tip corners",
+        "body": "Rear felt",
+        "edges": [
+          [
+            -6.45,
+            -10.45,
+            1
+          ],
+          [
+            -6.45,
+            10.45,
+            1
+          ]
+        ],
+        "radius": "2+felt_t"
+      }
+    },
+    {
+      "command": "solid.shell",
+      "params": {
+        "name": "Felt outside wrap",
+        "body": "Rear felt",
+        "faces": [
+          [
+            50,
+            0,
+            3.155
+          ]
+        ],
+        "thickness": "felt_t"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Rear rim fold straight",
+        "body_name": "Rear rim fold",
+        "length": "end_centre - (-5.46)",
+        "width": "2*(9.46)",
+        "height": 0.78,
+        "corner": [
+          -5.46,
+          "-(9.46)",
+          2.375
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Rear rim fold round end",
+        "radius": 9.46,
+        "height": 0.78,
+        "base": [
+          "end_centre",
+          0,
+          2.375
+        ],
+        "operation": "join",
+        "targets": [
+          "Rear rim fold"
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "Rear rim fold outer tip rounds",
+        "body": "Rear rim fold",
+        "edges": [
+          [
+            -5.46,
+            -9.46,
+            2.765
+          ],
+          [
+            -5.46,
+            9.46,
+            2.765
+          ]
+        ],
+        "radius": 2.01
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Rear rim fold hollow tool straight",
+        "body_name": "Rear rim fold hollow tool",
+        "length": "end_centre - (-3.77)",
+        "width": "2*(7.77)",
+        "height": 0.8200000000000001,
+        "corner": [
+          -3.77,
+          "-(7.77)",
+          2.355
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Rear rim fold hollow tool round end",
+        "radius": 7.77,
+        "height": 0.8200000000000001,
+        "base": [
+          "end_centre",
+          0,
+          2.355
+        ],
+        "operation": "join",
+        "targets": [
+          "Rear rim fold hollow tool"
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "Rear rim fold inner tip rounds",
+        "body": "Rear rim fold hollow tool",
+        "edges": [
+          [
+            -3.77,
+            -7.77,
+            2.765
+          ],
+          [
+            -3.77,
+            7.77,
+            2.765
+          ]
+        ],
+        "radius": 0.32
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "name": "Rear rim fold hollow",
+        "target": "Rear rim fold",
+        "tools": [
+          "Rear rim fold hollow tool"
+        ],
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "name": "Join felt over rim",
+        "target": "Rear felt",
+        "tools": [
+          "Rear rim fold"
+        ],
+        "operation": "join"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Rear tuck straight",
+        "body_name": "Rear tuck",
+        "length": "end_centre - (-4.43)",
+        "width": "2*(8.43)",
+        "height": 1.28,
+        "corner": [
+          -4.43,
+          "-(8.43)",
+          1.1
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Rear tuck round end",
+        "radius": 8.43,
+        "height": 1.28,
+        "base": [
+          "end_centre",
+          0,
+          1.1
+        ],
+        "operation": "join",
+        "targets": [
+          "Rear tuck"
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "Rear tuck outer tip rounds",
+        "body": "Rear tuck",
+        "edges": [
+          [
+            -4.43,
+            -8.43,
+            1.7400000000000002
+          ],
+          [
+            -4.43,
+            8.43,
+            1.7400000000000002
+          ]
+        ],
+        "radius": 0.98
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Rear tuck hollow tool straight",
+        "body_name": "Rear tuck hollow tool",
+        "length": "end_centre - (-3.77)",
+        "width": "2*(7.77)",
+        "height": 1.32,
+        "corner": [
+          -3.77,
+          "-(7.77)",
+          1.08
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Rear tuck hollow tool round end",
+        "radius": 7.77,
+        "height": 1.32,
+        "base": [
+          "end_centre",
+          0,
+          1.08
+        ],
+        "operation": "join",
+        "targets": [
+          "Rear tuck hollow tool"
+        ]
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "name": "Rear tuck inner tip rounds",
+        "body": "Rear tuck hollow tool",
+        "edges": [
+          [
+            -3.77,
+            -7.77,
+            1.7400000000000002
+          ],
+          [
+            -3.77,
+            7.77,
+            1.7400000000000002
+          ]
+        ],
+        "radius": 0.32
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "name": "Rear tuck hollow",
+        "target": "Rear tuck",
+        "tools": [
+          "Rear tuck hollow tool"
+        ],
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "name": "Join inward felt tuck",
+        "target": "Rear felt",
+        "tools": [
+          "Rear tuck"
+        ],
+        "operation": "join"
+      }
+    },
+    {
+      "command": "solid.mirror",
+      "params": {
+        "name": "Front felt wrap",
+        "bodies": [
+          "Rear felt"
+        ],
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "plastic_h/2"
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Rear felt (2)",
+        "name": "Front felt"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Fabric contact aperture",
+        "length": "contact_l",
+        "width": "contact_w",
+        "height": "felt_t+0.2",
+        "corner": [
+          "contact_x-contact_l/2",
+          "-contact_w/2",
+          "-felt_t-0.1"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Rear felt"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Rear felt",
+          "Front felt"
+        ],
+        "color": "#505d46",
+        "pbr": {
+          "metallic": 0,
+          "roughness": 0.95,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Dock pad 1",
+        "body_name": "Contact 1",
+        "length": 5,
+        "width": 1,
+        "height": 0.035,
+        "corner": [
+          1,
+          -4.5,
+          "board_z-0.035"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Dock pad 2",
+        "body_name": "Contact 2",
+        "length": 5,
+        "width": 1,
+        "height": 0.035,
+        "corner": [
+          1,
+          -2.9,
+          "board_z-0.035"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Dock pad 3",
+        "body_name": "Contact 3",
+        "length": 5,
+        "width": 1,
+        "height": 0.035,
+        "corner": [
+          1,
+          -1.2999999999999998,
+          "board_z-0.035"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Dock pad 4",
+        "body_name": "Contact 4",
+        "length": 5,
+        "width": 1,
+        "height": 0.035,
+        "corner": [
+          1,
+          0.3000000000000007,
+          "board_z-0.035"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Dock pad 5",
+        "body_name": "Contact 5",
+        "length": 5,
+        "width": 1,
+        "height": 0.035,
+        "corner": [
+          1,
+          1.9000000000000004,
+          "board_z-0.035"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Dock pad 6",
+        "body_name": "Contact 6",
+        "length": 5,
+        "width": 1,
+        "height": 0.035,
+        "corner": [
+          1,
+          3.5,
+          "board_z-0.035"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Contact 1",
+          "Contact 2",
+          "Contact 3",
+          "Contact 4",
+          "Contact 5",
+          "Contact 6"
+        ],
+        "color": "#d5ab42",
+        "pbr": {
+          "metallic": 0.8,
+          "roughness": 0.3,
+          "dielectric_ior": 1.5
+        }
+      }
+    }
+  ]
+}

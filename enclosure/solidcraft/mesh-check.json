@@ -1,0 +1,34 @@
+[
+  {
+    "file": "radiostamp-chassis.stl",
+    "triangles": 11756,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 1477.806,
+    "min_z": 0.0
+  },
+  {
+    "file": "radiostamp-dock-cradle.stl",
+    "triangles": 69434,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 2124.65,
+    "min_z": 0.0
+  },
+  {
+    "file": "radiostamp-rear-skin.stl",
+    "triangles": 5124,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 2450.363,
+    "min_z": 0.0
+  },
+  {
+    "file": "radiostamp-front-skin.stl",
+    "triangles": 5026,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 2511.922,
+    "min_z": -0.0
+  }
+]

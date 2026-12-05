@@ -1,0 +1,389 @@
+{
+  "commands": [
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Chassis straight",
+        "body_name": "Chassis",
+        "length": "end_centre - (frame_start)",
+        "width": "2*(frame_hw)",
+        "height": "inside_h-0.1",
+        "corner": [
+          "frame_start",
+          "-(frame_hw)",
+          "skin_t+0.05"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Chassis round end",
+        "radius": "frame_hw",
+        "height": "inside_h-0.1",
+        "base": [
+          "end_centre",
+          0,
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Frame cavity tool straight",
+        "body_name": "Frame cavity tool",
+        "length": "end_centre - (-0.3)",
+        "width": "2*(cavity_hw)",
+        "height": "inside_h+0.1",
+        "corner": [
+          "-0.3",
+          "-(cavity_hw)",
+          "skin_t-0.05"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Frame cavity tool round end",
+        "radius": "cavity_hw",
+        "height": "inside_h+0.1",
+        "base": [
+          "end_centre",
+          0,
+          "skin_t-0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Frame cavity tool"
+        ]
+      }
+    },
+    {
+      "command": "solid.combine",
+      "params": {
+        "name": "Open board and cell cavity",
+        "target": "Chassis",
+        "tools": [
+          "Frame cavity tool"
+        ],
+        "operation": "cut"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Charger roof and tip reinforcement",
+        "length": "13.3",
+        "width": "2*cavity_hw",
+        "height": "skin_t+inside_h-0.05-3.6",
+        "corner": [
+          -0.3,
+          "-cavity_hw",
+          3.6
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Board to battery divider",
+        "length": 1,
+        "width": "2*cavity_hw",
+        "height": 0.75,
+        "corner": [
+          "board_l+0.4",
+          "-cavity_hw",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB support 14 -1",
+        "length": 2,
+        "width": 0.65,
+        "height": "board_z-skin_t-0.05",
+        "corner": [
+          14,
+          "-cavity_hw",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB support 14 1",
+        "length": 2,
+        "width": 0.65,
+        "height": "board_z-skin_t-0.05",
+        "corner": [
+          14,
+          "cavity_hw-0.65",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB support 27 -1",
+        "length": 2,
+        "width": 0.65,
+        "height": "board_z-skin_t-0.05",
+        "corner": [
+          27,
+          "-cavity_hw",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB support 27 1",
+        "length": 2,
+        "width": 0.65,
+        "height": "board_z-skin_t-0.05",
+        "corner": [
+          27,
+          "cavity_hw-0.65",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB support 49 -1",
+        "length": 2,
+        "width": 0.65,
+        "height": "board_z-skin_t-0.05",
+        "corner": [
+          49,
+          "-cavity_hw",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB support 49 1",
+        "length": 2,
+        "width": 0.65,
+        "height": "board_z-skin_t-0.05",
+        "corner": [
+          49,
+          "cavity_hw-0.65",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB support 65 -1",
+        "length": 2,
+        "width": 0.65,
+        "height": "board_z-skin_t-0.05",
+        "corner": [
+          65,
+          "-cavity_hw",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "PCB support 65 1",
+        "length": 2,
+        "width": 0.65,
+        "height": "board_z-skin_t-0.05",
+        "corner": [
+          65,
+          "cavity_hw-0.65",
+          "skin_t+0.05"
+        ],
+        "operation": "join",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Tip magnet pocket 1",
+        "diameter": "magnet_d+2*magnet_clearance",
+        "height": "magnet_t+0.15",
+        "base": [
+          "frame_start",
+          -4.5,
+          "plastic_h/2"
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Tip magnet 1",
+        "body_name": "Magnet 1",
+        "diameter": "magnet_d",
+        "height": "magnet_t",
+        "base": [
+          "frame_start+0.05",
+          -4.5,
+          "plastic_h/2"
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Tip magnet pocket 2",
+        "diameter": "magnet_d+2*magnet_clearance",
+        "height": "magnet_t+0.15",
+        "base": [
+          "frame_start",
+          4.5,
+          "plastic_h/2"
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "operation": "cut",
+        "targets": [
+          "Chassis"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Tip magnet 2",
+        "body_name": "Magnet 2",
+        "diameter": "magnet_d",
+        "height": "magnet_t",
+        "base": [
+          "frame_start+0.05",
+          4.5,
+          "plastic_h/2"
+        ],
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "Placeholder pouch cell",
+        "body_name": "Battery placeholder",
+        "length": "cell_l",
+        "width": "cell_w",
+        "height": "cell_t",
+        "corner": [
+          "cell_x",
+          "-cell_w/2",
+          "skin_t+0.4"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Chassis"
+        ],
+        "color": "#e0b45b"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Battery placeholder"
+        ],
+        "color": "#a4aab0"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Magnet 1",
+          "Magnet 2"
+        ],
+        "color": "#81858c"
+      }
+    }
+  ]
+}
